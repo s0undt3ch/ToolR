@@ -34,6 +34,7 @@ fn path_env(cmd: &Command) -> Option<OsString> {
         .and_then(|(_, v)| v.map(OsString::from))
 }
 
+#[cfg(unix)]
 #[test]
 fn path_with_prepended_puts_the_dir_first() {
     let existing = std::env::join_paths(["/usr/bin", "/bin"]).unwrap();
@@ -49,6 +50,7 @@ fn path_with_prepended_puts_the_dir_first() {
     );
 }
 
+#[cfg(unix)]
 #[test]
 fn path_with_prepended_gives_the_dir_alone_for_unset_or_empty_path() {
     for existing in [None, Some(OsStr::new(""))] {
