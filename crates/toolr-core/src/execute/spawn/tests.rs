@@ -34,29 +34,26 @@ fn path_env(cmd: &Command) -> Option<OsString> {
         .and_then(|(_, v)| v.map(OsString::from))
 }
 
-#[cfg(unix)]
-#[test]
-fn path_with_prepended_puts_the_dir_first() {
-    let existing = std::env::join_paths(["/usr/bin", "/bin"]).unwrap();
-    let got = path_with_prepended(Path::new("/venv/bin"), Some(&existing)).unwrap();
-    let entries: Vec<_> = std::env::split_paths(&got).collect();
-    assert_eq!(
-        entries,
-        [
-            PathBuf::from("/venv/bin"),
-            PathBuf::from("/usr/bin"),
-            PathBuf::from("/bin")
-        ]
-    );
+/// An absolute path on every platform (`/venv/bin` has no drive letter on Windows).
+fn abs(name: &str) -> PathBuf {
+    std::env::temp_dir().join(name)
 }
 
-#[cfg(unix)]
+#[test]
+fn path_with_prepended_puts_the_dir_first() {
+    let (a, b) = (abs("usr-bin"), abs("bin"));
+    let existing = std::env::join_paths([&a, &b]).unwrap();
+    let got = path_with_prepended(&abs("venv-bin"), Some(&existing)).unwrap();
+    let entries: Vec<_> = std::env::split_paths(&got).collect();
+    assert_eq!(entries, [abs("venv-bin"), a, b]);
+}
+
 #[test]
 fn path_with_prepended_gives_the_dir_alone_for_unset_or_empty_path() {
     for existing in [None, Some(OsStr::new(""))] {
-        let got = path_with_prepended(Path::new("/venv/bin"), existing).unwrap();
+        let got = path_with_prepended(&abs("venv-bin"), existing).unwrap();
         let entries: Vec<_> = std::env::split_paths(&got).collect();
-        assert_eq!(entries, [PathBuf::from("/venv/bin")]);
+        assert_eq!(entries, [abs("venv-bin")]);
     }
 }
 
@@ -66,26 +63,25 @@ fn path_with_prepended_skips_a_relative_dir() {
     assert!(path_with_prepended(Path::new(""), None).is_none());
 }
 
-#[cfg(unix)]
 #[test]
 fn path_with_prepended_skips_a_dir_holding_the_separator() {
-    assert!(path_with_prepended(Path::new("/odd:dir/bin"), None).is_none());
+    // `:` separates entries on Unix; Windows can't quote a `"` into one.
+    let odd = if cfg!(windows) { "odd\"dir" } else { "odd:dir" };
+    assert!(path_with_prepended(&abs(odd), None).is_none());
 }
 
-#[cfg(unix)]
 #[test]
 fn runner_command_prepends_the_interpreter_dir_to_path() {
+    let (venv_bin, usr_bin) = (abs("venv-bin"), abs("usr-bin"));
     let cmd = runner_command(
-        Path::new("/venv/bin/python"),
+        &venv_bin.join("python"),
         Path::new("spec.json"),
         Path::new("."),
         true,
-        Some(OsStr::new("/usr/bin")),
+        Some(usr_bin.as_os_str()),
     );
-    assert_eq!(
-        path_env(&cmd).unwrap(),
-        OsString::from("/venv/bin:/usr/bin")
-    );
+    let expected = std::env::join_paths([&venv_bin, &usr_bin]).unwrap();
+    assert_eq!(path_env(&cmd).unwrap(), expected);
 }
 
 #[test]
@@ -95,7 +91,7 @@ fn runner_command_leaves_path_alone_for_a_bare_interpreter_name() {
         Path::new("spec.json"),
         Path::new("."),
         true,
-        Some(OsStr::new("/usr/bin")),
+        Some(abs("usr-bin").as_os_str()),
     );
     assert!(path_env(&cmd).is_none());
 }
