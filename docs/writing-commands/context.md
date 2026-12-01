@@ -107,7 +107,9 @@ and attribute. Highlights:
 - `ctx.print(...)` / `ctx.info(...)` / `ctx.warn(...)` / `ctx.error(...)` / `ctx.debug(...)`
 - `ctx.run(*cmd, ...)` — subprocess execution; takes `cwd=`, `env=`, `input=`, `text=`,
   `encoding=`, the timeout options and `interactive=`, and rejects any other keyword
-- `ctx.which(name)` — find an executable on `PATH` (wraps `shutil.which`)
+- `ctx.which(name)` — find an executable on `PATH` (wraps `shutil.which`). Commands start with the tools
+  venv's `bin/` first on `PATH`, so console scripts from your dependencies resolve, and they shadow system
+  tools of the same name (`python`, `pip`). A `ctx.run(env=...)` that omits `PATH` gets neither.
 - `ctx.prompt(prompt)` — read a line from stdin
 - `ctx.exit(code, message=None)` — early exit with a message
 - `ctx.chdir(path)` — context-manager to switch directories

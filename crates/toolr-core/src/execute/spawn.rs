@@ -1,5 +1,6 @@
 //! Spawn the Python runner subprocess.
 
+use std::ffi::{OsStr, OsString};
 use std::io;
 use std::path::Path;
 use std::process::{Child, Command, Stdio};
@@ -24,6 +25,9 @@ fn runner_args() -> [&'static str; 3] {
 ///   ANSI code page, which fails on characters such as `…`. Unlike UTF-8
 ///   mode it leaves `open()`'s default encoding alone. Child Python
 ///   processes inherit it.
+/// - `PATH` starts with the interpreter's directory (the tools venv's `bin/`), so the
+///   command and the processes it spawns find the venv's console scripts. Left as inherited
+///   when that directory isn't absolute or can't be joined into a `PATH`.
 /// - stdin/stdout/stderr inherited untouched (so Rich's TTY detection,
 ///   tools that read stdin, etc., all work).
 pub fn spawn_runner(python: &Path, spec_path: &Path, repo_root: &Path) -> io::Result<Child> {
@@ -32,6 +36,7 @@ pub fn spawn_runner(python: &Path, spec_path: &Path, repo_root: &Path) -> io::Re
         spec_path,
         repo_root,
         std::env::var_os("PYTHONIOENCODING").is_some_and(|v| !v.is_empty()),
+        std::env::var_os("PATH").as_deref(),
     )
     .spawn()
 }
@@ -41,6 +46,7 @@ fn runner_command(
     spec_path: &Path,
     repo_root: &Path,
     user_set_io_encoding: bool,
+    inherited_path: Option<&OsStr>,
 ) -> Command {
     // nosemgrep: rust.actix.command-injection.rust-actix-command-injection.rust-actix-command-injection
     let mut cmd = Command::new(python);
@@ -53,7 +59,27 @@ fn runner_command(
     if !user_set_io_encoding {
         cmd.env("PYTHONIOENCODING", "utf-8");
     }
+    if let Some(path) = python
+        .parent()
+        .and_then(|dir| path_with_prepended(dir, inherited_path))
+    {
+        cmd.env("PATH", path);
+    }
     cmd
+}
+
+/// `dir` followed by the entries of `existing`. `None` for a relative `dir` (it would resolve
+/// against the child's cwd) or when `join_paths` rejects an entry. An empty `existing` counts as
+/// unset: split, it gives one empty entry, which means the cwd.
+fn path_with_prepended(dir: &Path, existing: Option<&OsStr>) -> Option<OsString> {
+    if !dir.is_absolute() {
+        return None;
+    }
+    let mut paths = vec![dir.to_path_buf()];
+    if let Some(existing) = existing.filter(|e| !e.is_empty()) {
+        paths.extend(std::env::split_paths(existing));
+    }
+    std::env::join_paths(paths).ok()
 }
 
 #[cfg(test)]
