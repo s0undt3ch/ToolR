@@ -6,6 +6,122 @@ This project uses [*git-cliff*](https://git-cliff.org/) to automatically generat
 from [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/), and this project adheres
 to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.37.1 - 2026-12-01
+
+### Notes
+
+A failed first `uv sync` no longer leaves a `tools/.venv` that toolr runs without asking; toolr removes it. A sync that finds another toolr building the venv waits for it.
+
+Every `toolr project` and `toolr self` command now reports a missing project with the same message, `toolr: no toolr project found above <dir>`. The stale-manifest warning now shows the parse error in the tools file (with its line and column), and any control characters in it are escaped.
+
+A command that raises now prints a traceback that starts at your own code, without the toolr runner frames above it. `toolr -d` keeps the full traceback.
+
+`toolr.types.DateTime` and `toolr.types.Time` now turn a leap second (`:60`) into `:59` instead of passing it through to Python, where it crashed the command, and both reject more than 9 fractional-second digits. `DateTime` also rejects values that fall before year 1 or after year 9999 once converted to UTC, and `Date` rejects years beyond four digits; Python could not read any of these.
+
+Bumped the `url` crate to 2.5.9 to fix RUSTSEC-2026-0592, a stack overflow in `Url::origin()` on nested `blob:` URLs.
+
+Commands now run with the tools venv's `bin/` first on `PATH`, so `shutil.which`, `ctx.which` and `ctx.run` find console scripts installed by the venv's dependencies (for example `ansible-galaxy`) without a `Path(sys.executable).parent` workaround. Venv scripts now shadow system tools of the same name, such as `python` and `pip`. `VIRTUAL_ENV` is not set.
+
+### <!-- 0 -->🚀 Features
+
+- *(execute)* Put the tools venv bin on PATH for dispatched commands ([`5f42456`](https://github.com/s0undt3ch/ToolR/commit/5f42456a74440b4988936e587afdd2281cfea648))
+
+### <!-- 1 -->🐛 Bug Fixes
+
+- *(deps)* Limit the dev lock to Python 3.11.5+ ([`4406cc2`](https://github.com/s0undt3ch/ToolR/commit/4406cc212e830c7a2831d7b96659233c7af12580))
+- *(xtask)* Cite the public module in skill reference tables ([`9ae3f0c`](https://github.com/s0undt3ch/ToolR/commit/9ae3f0ce2bfff24bc4502b869a6a671f113215cb))
+- *(venv)* Bind the pending claim to the venv directory uv left ([`7db9d7e`](https://github.com/s0undt3ch/ToolR/commit/7db9d7e2467ac3bb637f6a224a1694589f11aeb7))
+- *(venv)* End the pending claim with the run that made it ([`78687ec`](https://github.com/s0undt3ch/ToolR/commit/78687ec651018efaf5501c55a0b7a5d006e9c7a9))
+- *(venv)* Never let a pending claim vouch for a venv ([`702600e`](https://github.com/s0undt3ch/ToolR/commit/702600e936a66c8c01eeeec84dde1063019e11b0))
+- *(cli)* One no-project message for every built-in ([`f434107`](https://github.com/s0undt3ch/ToolR/commit/f434107a75467b24188097815165d07c6e4b15f2))
+- *(manifest)* Show the parse error in the stale-manifest warning ([`90861af`](https://github.com/s0undt3ch/ToolR/commit/90861af61563eed7f9d1a35cbe20a1c5c0ee69a9))
+- *(runner)* Start a command's traceback at the user's code ([`adf46a4`](https://github.com/s0undt3ch/ToolR/commit/adf46a487a3f006a4b92a12621b38c200e7c6214))
+- *(manifest)* Escape control characters in parse errors ([`67606c2`](https://github.com/s0undt3ch/ToolR/commit/67606c243284edd4e52ac71398b11b7cf97f3983))
+- *(runner)* Drop runner frames above a SyntaxError in the user's module ([`16fdd34`](https://github.com/s0undt3ch/ToolR/commit/16fdd3405770b40e4f442b6c6e750bdfa6bcc6c2))
+- *(cli)* Parse DateTime, Date and Time arguments with jiff ([`0af5b0b`](https://github.com/s0undt3ch/ToolR/commit/0af5b0bd4f732f20d7769890a5359e6a92d8dac8))
+- *(cli)* Reject zone annotations in DateTime arguments and note jiff parsing changes ([`f5c092a`](https://github.com/s0undt3ch/ToolR/commit/f5c092a6d912dc72dca3c65e402583b199856c62))
+- *(deps)* Replace unmaintained chrono with jiff ([`bc03805`](https://github.com/s0undt3ch/ToolR/commit/bc038058e157adde1e32a3e0d6ecf3ab58908f33))
+- *(cli)* Keep chrono's accepted RFC 3339 shapes in DateTime arguments ([`9563c15`](https://github.com/s0undt3ch/ToolR/commit/9563c1576729e0e101ad8a797818907123922e27))
+- *(cli)* Skip leading Unicode whitespace in Date and Time arguments like chrono did ([`f2342a7`](https://github.com/s0undt3ch/ToolR/commit/f2342a7554d236d49051a4de834d11713a564adf))
+- *(deps)* Bump url to 2.5.9 for RUSTSEC-2026-0592 ([`cd5cc5b`](https://github.com/s0undt3ch/ToolR/commit/cd5cc5b40fccf2c29878e2d52c065cc41e059323))
+- *(ci)* Enforce the release admin gate and key PR concurrency by number ([`504193e`](https://github.com/s0undt3ch/ToolR/commit/504193e85ff7b2a506cb397a19fda1c3d3a20eb9))
+
+### <!-- 2 -->🚜 Refactor
+
+- *(exc)* Drop unused signature exceptions and a garbled comment ([`cf20cbf`](https://github.com/s0undt3ch/ToolR/commit/cf20cbfb8570fbf39093917f75db9fb01f9b7447))
+- *(trust)* Reuse the text escaper for repo-derived error text ([`bab6b07`](https://github.com/s0undt3ch/ToolR/commit/bab6b07e66edec87fbd9dbe667204e8f6f901f2a))
+- *(cli)* Look the project root up once ([`2dd7105`](https://github.com/s0undt3ch/ToolR/commit/2dd710597c4cceaabf9f730d1016d5dd653404ab))
+- *(runner)* One rule for trimming runner frames ([`12b3018`](https://github.com/s0undt3ch/ToolR/commit/12b3018d259afb45ed73aa43e8e48c8b809c564b))
+- *(cli)* Tidy the DateTime parser's doc comment and range error ([`6be14d5`](https://github.com/s0undt3ch/ToolR/commit/6be14d514d98dfd88a6c257a3367a78300db59c9))
+- *(tools)* Read the repo root from ctx, not tools/ci.py's location ([`6508e30`](https://github.com/s0undt3ch/ToolR/commit/6508e30a74e259188a5d410973eb977cb029d74a))
+
+### <!-- 3 -->📚 Documentation
+
+- *(specs)* Design and plan for the docs toolchain cap ([`030c952`](https://github.com/s0undt3ch/ToolR/commit/030c952b28de0935758654afd89f6f59bd84f914))
+- *(contributing)* Wait for green main CI before dispatching a release ([`44da6e8`](https://github.com/s0undt3ch/ToolR/commit/44da6e84ef9150e29c7d929048ec0f440d3a49bf))
+- *(specs)* Archive the docs toolchain cap design and plan ([`128e381`](https://github.com/s0undt3ch/ToolR/commit/128e3813d2a25aef3d1310357dcf20bb747ee87d))
+- Point the mkdocs caps and the Renovate hold at each other ([`8f862ce`](https://github.com/s0undt3ch/ToolR/commit/8f862ce2a9d0591374837dafdd5ab04dc14c6861))
+- *(specs)* Design and plan for python hygiene (audit WP5) ([`66cb619`](https://github.com/s0undt3ch/ToolR/commit/66cb619b2a8f85dea9f2e7e5a41e0465bd91488f))
+- *(specs)* Archive the python hygiene design and plan ([`2c96fcf`](https://github.com/s0undt3ch/ToolR/commit/2c96fcfa7c76fc68bed318a3d2e39ff889c45aec))
+- *(specs)* Design and plan for binding the pending venv claim ([`eda048f`](https://github.com/s0undt3ch/ToolR/commit/eda048fc7c91f52a6ff41190df522558eb21c06b))
+- *(specs)* Archive the pending venv claim binding design ([`1a03945`](https://github.com/s0undt3ch/ToolR/commit/1a03945ce5da5f6a96c58faaf754ecee2bbbc2ba))
+- *(specs)* Keep the pending venv claim to the run that made it ([`a453d5b`](https://github.com/s0undt3ch/ToolR/commit/a453d5b6103f7d9c7c12fc8cdd35a173f470d9f9))
+- *(specs)* A pending venv claim only makes a sync wait ([`4cdb2c2`](https://github.com/s0undt3ch/ToolR/commit/4cdb2c2ec62210ad7a27557fbca96e88bcdd844a))
+- *(venv)* Describe the pending claim as it now works ([`27ebb05`](https://github.com/s0undt3ch/ToolR/commit/27ebb05d375443c97a8b21a207d0649fe0c3d169))
+- *(specs)* Drop a local review ID from the venv claim design ([`ef5f958`](https://github.com/s0undt3ch/ToolR/commit/ef5f9581b01dd254ec53c8a4b6293dc9264ff96b))
+- *(specs)* Design and plan for user-facing polish (audit WP4) ([`d82b9fd`](https://github.com/s0undt3ch/ToolR/commit/d82b9fdfa1a470a94667ce06a880153f2099016b))
+- *(specs)* Archive the user-facing polish design and plan ([`0f057db`](https://github.com/s0undt3ch/ToolR/commit/0f057db06260e9bcaaffb42617611731b8f34e16))
+- *(specs)* Design and plan for ignoring unrelated label runs ([`c9a1b46`](https://github.com/s0undt3ch/ToolR/commit/c9a1b468fa1e4435f0e7db6afaa4980c57069d06))
+- *(specs)* Archive the ignored label runs design and plan ([`af9272f`](https://github.com/s0undt3ch/ToolR/commit/af9272feabf851929d1a4326adb23f6b4124a9b6))
+- *(specs)* Keep the troubleshooting link definition on one line ([`1c3b4e4`](https://github.com/s0undt3ch/ToolR/commit/1c3b4e451077dabd172f92d4bcd8e53fdb2b7364))
+- *(specs)* Design and plan for uploading Codecov test results at notify time ([`09aedf7`](https://github.com/s0undt3ch/ToolR/commit/09aedf73e6902322150b3293c555c944dd47095b))
+- *(specs)* Archive the Codecov test-results-at-notify design and plan ([`c2a931a`](https://github.com/s0undt3ch/ToolR/commit/c2a931a1a236db6ef25fdcf05ca00a21e6ba43e8))
+- *(specs)* Design and plan for replacing chrono with jiff ([`76cc292`](https://github.com/s0undt3ch/ToolR/commit/76cc292c234972d0a53dc58adbd33b1ea2249382))
+- *(specs)* Archive the chrono-to-jiff design and plan ([`d6ca7ed`](https://github.com/s0undt3ch/ToolR/commit/d6ca7ed141255e9314d35feba13b6bdb40b55aec))
+- *(specs)* Plan to put the tools venv bin on PATH ([`ce27a1b`](https://github.com/s0undt3ch/ToolR/commit/ce27a1b73b634616392ab77e1933bad12a50cbeb))
+- *(specs)* Fold adversarial review into the venv bin PATH plan ([`1e63f29`](https://github.com/s0undt3ch/ToolR/commit/1e63f29eebef0337e4f574ff4a81c768494283d6))
+- *(specs)* Archive the venv bin PATH plan ([`ca22a49`](https://github.com/s0undt3ch/ToolR/commit/ca22a491d4a0d03dfd1f600c1d1e17deb3b873eb))
+
+### <!-- 6 -->🧪 Testing
+
+- *(precommit)* Stop hard-coding the 3.11 patch pin in the mise mismatch case ([`2c39457`](https://github.com/s0undt3ch/ToolR/commit/2c39457e970fa740641f96e617252f2f3f830e76))
+- *(runner)* Share runner fixtures through conftest ([`3890c19`](https://github.com/s0undt3ch/ToolR/commit/3890c19b1d43a4388c275cb0caaf16e3f92dd3d7))
+- *(runner)* Fail when the Rust and Python spec fields diverge ([`c2556f2`](https://github.com/s0undt3ch/ToolR/commit/c2556f234b15d7fe3f43f51857d25ea4d3d32163))
+- *(runner)* Make the spec lock-step parser follow serde's wire names ([`f3e556b`](https://github.com/s0undt3ch/ToolR/commit/f3e556b160f8b9d07bfb9ac9af044d534247e559))
+- Tidy the lock-step parser and capture-toolr tests ([`686a0d3`](https://github.com/s0undt3ch/ToolR/commit/686a0d390f52dcd710cd7b08b14dfd3bb5b7ec36))
+- *(venv)* A failed first sync leaves no venv to ask about ([`2483f33`](https://github.com/s0undt3ch/ToolR/commit/2483f335b793a61205dbd184726f8ef5f979f8b0))
+- *(trust)* Expect the shared escaper's spelling of a carriage return ([`4464fab`](https://github.com/s0undt3ch/ToolR/commit/4464fab0f4a623e21efe01efb18d92d86810c5a7))
+- *(workflows)* Guard the ignored label filter in ci.yml ([`b1d4c80`](https://github.com/s0undt3ch/ToolR/commit/b1d4c806456e0babd94e03fbec9c0c9b1b6cf1f8))
+- *(workflows)* Catch stray filter copies and status-function jobs ([`d519677`](https://github.com/s0undt3ch/ToolR/commit/d51967792bd8811fd93e0cb3151a47f0b7c002ec))
+- *(core)* Pin trust and cache timestamp formats before the chrono swap ([`548cb69`](https://github.com/s0undt3ch/ToolR/commit/548cb6925c6c1eb629be77616ab6b9315c4bd700))
+- *(core)* Assert the timestamps read from chrono-written meta.json ([`0c9311b`](https://github.com/s0undt3ch/ToolR/commit/0c9311b23ff439f5db679aa2a5832fe8f893f687))
+- *(core)* Tighten timestamp assertions and relabel the DateTime validator ([`01b3e34`](https://github.com/s0undt3ch/ToolR/commit/01b3e341d040fb575eacc16af0a20e5a4887b2d7))
+- Rename test identifiers CodeQL reads as secrets ([`3b29c02`](https://github.com/s0undt3ch/ToolR/commit/3b29c02d346c37e5724b1e683d32cb701967590a))
+- *(core)* Name the per-path fixture and gitfile test for what they are ([`54f0fa3`](https://github.com/s0undt3ch/ToolR/commit/54f0fa3b2d66f37806423be9cf39f9435b37061d))
+- Move Rust unit tests into their own files ([`8577727`](https://github.com/s0undt3ch/ToolR/commit/8577727d40b74b206d993f6f9bad8b8fb0451df0))
+- Move the signals tests out and widen the inline-module hook ([`3a721b3`](https://github.com/s0undt3ch/ToolR/commit/3a721b3a20da8eb2916e2780cfdb0784e0a0d854))
+- Cover the shared test helpers and every cfg(test) shape ([`833c331`](https://github.com/s0undt3ch/ToolR/commit/833c3316c4e3d254aabe8b95de524791ddec1e84))
+- Pin the inline-module hook and tidy names from review ([`a412dc8`](https://github.com/s0undt3ch/ToolR/commit/a412dc87420b5709ded68720f449eedc0107c903))
+- Check for inline test modules with syn instead of a regex ([`b2aeb53`](https://github.com/s0undt3ch/ToolR/commit/b2aeb530a7842f11b38c4f6b31375d6f5896464e))
+- *(xtask)* Run check-test-modules end to end ([`8eb8a43`](https://github.com/s0undt3ch/ToolR/commit/8eb8a4320b6a2b773ef827c88060fbc85b464247))
+- *(xtask)* Find test modules in any item body and fail closed ([`dbbb4f9`](https://github.com/s0undt3ch/ToolR/commit/dbbb4f9f696fb314c860d6172a82a854b3337233))
+- *(ci)* Pin the release admin gate's error-if-missing ([`c8df4f8`](https://github.com/s0undt3ch/ToolR/commit/c8df4f8a00fa607ef961a72ee084d78015978a3d))
+- *(precommit)* Skip cargo-dependent command tests when cargo is missing ([`d8b25d9`](https://github.com/s0undt3ch/ToolR/commit/d8b25d9b3371e203067f7a7378ead84a4e4e6679))
+- *(execute)* Gate the absolute-path tests to Unix and list PATH in test_env ([`36d5ec9`](https://github.com/s0undt3ch/ToolR/commit/36d5ec94f902778a93e902c039fd9cf9fbad5285))
+- *(execute)* Run the PATH tests on Windows too ([`093f12b`](https://github.com/s0undt3ch/ToolR/commit/093f12b3f2a06aecf6b8a1837b46bae25d7c6a40))
+
+### <!-- 7 -->⚙️ Miscellaneous Tasks
+
+- *(matrix)* Pin Windows PR tests to Python 3.14 ([`8c57dcb`](https://github.com/s0undt3ch/ToolR/commit/8c57dcb82b2a91338a885861e8993d1abdf02d8c))
+- *(renovate)* Correct the OSV transitive-dependency comment ([`ddf1a11`](https://github.com/s0undt3ch/ToolR/commit/ddf1a11258bedd944c9bc9d9f737469702255f42))
+- *(renovate)* Hold mkdocs and mkdocs-material majors until the Zensical move ([`763b62d`](https://github.com/s0undt3ch/ToolR/commit/763b62dde2f1794c28a29731dcdd12f22a2ec94c))
+- *(mypy)* Type-check tools/ in the mypy hook ([`8dd3de8`](https://github.com/s0undt3ch/ToolR/commit/8dd3de84ab29e1d4ccfe54154672e9b76debc902))
+- *(workflows)* Ignore unrelated label events ([`3d1ec5b`](https://github.com/s0undt3ch/ToolR/commit/3d1ec5bb3a453beb658e03f06db9e4f1a7763d0e))
+- *(workflows)* Fold the label filter and point each copy at its guard ([`f7b8613`](https://github.com/s0undt3ch/ToolR/commit/f7b8613fa27ff4c246095734415116f24ad9e73a))
+- *(codecov)* Upload test results only once all coverage is in ([`275a578`](https://github.com/s0undt3ch/ToolR/commit/275a578916c6f5afaa9cd0adb49f5d24fdeaa073))
+- *(codeql)* Drop the advanced-setup workflow for default setup ([`1ca1375`](https://github.com/s0undt3ch/ToolR/commit/1ca1375e0a02d034017fab9ef5618a96fa6116e7))
+- *(precommit)* Move lean-build and Rust test-module hooks into toolr commands ([`64c304b`](https://github.com/s0undt3ch/ToolR/commit/64c304b27443032a25ac3f23e435d54031aec3ea))
+- *(coverage)* Measure tools/ ([`7f3dec8`](https://github.com/s0undt3ch/ToolR/commit/7f3dec89aaf19418b9a6e3910be7cd194119d0b0))
 ## 0.37.0 - 2026-11-12
 
 ### Notes
