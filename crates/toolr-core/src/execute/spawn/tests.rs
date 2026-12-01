@@ -1,4 +1,5 @@
 use super::*;
+use std::ffi::{OsStr, OsString};
 use std::path::PathBuf;
 
 #[test]
@@ -22,8 +23,79 @@ fn runner_command_leaves_a_user_set_io_encoding_alone() {
         Path::new("spec.json"),
         Path::new("."),
         true,
+        None,
     );
     assert!(cmd.get_envs().all(|(k, _)| k != "PYTHONIOENCODING"));
+}
+
+fn path_env(cmd: &Command) -> Option<OsString> {
+    cmd.get_envs()
+        .find(|(k, _)| *k == "PATH")
+        .and_then(|(_, v)| v.map(OsString::from))
+}
+
+#[test]
+fn path_with_prepended_puts_the_dir_first() {
+    let existing = std::env::join_paths(["/usr/bin", "/bin"]).unwrap();
+    let got = path_with_prepended(Path::new("/venv/bin"), Some(&existing)).unwrap();
+    let entries: Vec<_> = std::env::split_paths(&got).collect();
+    assert_eq!(
+        entries,
+        [
+            PathBuf::from("/venv/bin"),
+            PathBuf::from("/usr/bin"),
+            PathBuf::from("/bin")
+        ]
+    );
+}
+
+#[test]
+fn path_with_prepended_gives_the_dir_alone_for_unset_or_empty_path() {
+    for existing in [None, Some(OsStr::new(""))] {
+        let got = path_with_prepended(Path::new("/venv/bin"), existing).unwrap();
+        let entries: Vec<_> = std::env::split_paths(&got).collect();
+        assert_eq!(entries, [PathBuf::from("/venv/bin")]);
+    }
+}
+
+#[test]
+fn path_with_prepended_skips_a_relative_dir() {
+    assert!(path_with_prepended(Path::new("venv/bin"), None).is_none());
+    assert!(path_with_prepended(Path::new(""), None).is_none());
+}
+
+#[cfg(unix)]
+#[test]
+fn path_with_prepended_skips_a_dir_holding_the_separator() {
+    assert!(path_with_prepended(Path::new("/odd:dir/bin"), None).is_none());
+}
+
+#[cfg(unix)]
+#[test]
+fn runner_command_prepends_the_interpreter_dir_to_path() {
+    let cmd = runner_command(
+        Path::new("/venv/bin/python"),
+        Path::new("spec.json"),
+        Path::new("."),
+        true,
+        Some(OsStr::new("/usr/bin")),
+    );
+    assert_eq!(
+        path_env(&cmd).unwrap(),
+        OsString::from("/venv/bin:/usr/bin")
+    );
+}
+
+#[test]
+fn runner_command_leaves_path_alone_for_a_bare_interpreter_name() {
+    let cmd = runner_command(
+        Path::new("python"),
+        Path::new("spec.json"),
+        Path::new("."),
+        true,
+        Some(OsStr::new("/usr/bin")),
+    );
+    assert!(path_env(&cmd).is_none());
 }
 
 /// Runs a stand-in interpreter that records `PYTHONIOENCODING` as it sees it.
@@ -57,4 +129,28 @@ fn spawned_runner_sees_utf8_stdio_unless_the_user_chose() {
     assert_eq!(io_encoding_seen_by_child(None), "utf-8");
     assert_eq!(io_encoding_seen_by_child(Some("latin-1")), "latin-1");
     assert_eq!(io_encoding_seen_by_child(Some("")), "utf-8");
+}
+
+/// Runs a stand-in interpreter that records the `PATH` it was started with.
+#[cfg(unix)]
+#[test]
+fn spawned_runner_sees_its_own_dir_first_on_path() {
+    use crate::test_env::EnvGuard;
+    use std::os::unix::fs::PermissionsExt;
+
+    let mut env = EnvGuard::write();
+    env.set("PATH", "/usr/bin:/bin");
+    let dir = tempfile::TempDir::new().unwrap();
+    let python = dir.path().join("fake-python");
+    std::fs::write(
+        &python,
+        "#!/bin/sh\nprintf '%s' \"$PATH\" > \"$TOOLR_SPEC_FILE.out\"\n",
+    )
+    .unwrap();
+    std::fs::set_permissions(&python, std::fs::Permissions::from_mode(0o755)).unwrap();
+    let spec = dir.path().join("spec.json");
+    let mut child = spawn_runner(&python, &spec, dir.path()).unwrap();
+    assert!(child.wait().unwrap().success());
+    let seen = std::fs::read_to_string(dir.path().join("spec.json.out")).unwrap();
+    assert_eq!(seen, format!("{}:/usr/bin:/bin", dir.path().display()));
 }
