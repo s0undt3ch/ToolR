@@ -251,6 +251,7 @@ fn build_argument(positionals: &[String], call: &ExprCall, warnings: &mut Vec<St
     let mut choices: Vec<String> = Vec::new();
     let mut type_annotation: Option<String> = None;
     let mut metavar: Option<String> = None;
+    let mut dest: Option<String> = None;
     for kw in &call.arguments.keywords {
         let Some(kw_name) = kw.arg.as_ref().map(|n| n.as_str()) else {
             continue;
@@ -285,6 +286,7 @@ fn build_argument(positionals: &[String], call: &ExprCall, warnings: &mut Vec<St
                 }
             }
             "metavar" => metavar = literal_str(&kw.value),
+            "dest" => dest = literal_str(&kw.value),
             _ => {}
         }
     }
@@ -310,8 +312,14 @@ fn build_argument(positionals: &[String], call: &ExprCall, warnings: &mut Vec<St
         }
     }
 
+    let takes_option_value = is_keyword_style
+        && matches!(
+            kind,
+            ArgumentKind::Optional | ArgumentKind::Repeated | ArgumentKind::FixedArity
+        );
     let mut metadata = ArgMetadata::default();
-    if let Some(mv) = metavar {
+    let dest_metavar = dest.filter(|_| takes_option_value);
+    if let Some(mv) = metavar.or_else(|| dest_metavar.map(|d| d.to_uppercase())) {
         metadata.metavar = Some(mv);
     }
     metadata.nargs = match kind {

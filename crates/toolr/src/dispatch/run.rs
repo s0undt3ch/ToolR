@@ -18,7 +18,7 @@ use crate::invocation::Invocation;
 
 /// Turn a [`PathValueError`] into the one-line clap error clap itself
 /// prints for a bad value, spelling the arg as the command on `path` that
-/// owns it does (`--cfg <cfg>`). Other errors pass through.
+/// owns it does (`--cfg <CFG>`). Other errors pass through.
 fn render_path_value_error(
     err: anyhow::Error,
     root: &mut clap::Command,
@@ -27,7 +27,7 @@ fn render_path_value_error(
     let Some(bad) = err.downcast_ref::<PathValueError>() else {
         return err;
     };
-    // An arg only renders as `--cfg <cfg>` once its command is built.
+    // An arg only renders as `--cfg <CFG>` once its command is built.
     root.build();
     let root = &*root;
     let shown = path
