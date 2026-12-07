@@ -723,3 +723,33 @@ fn scan_paths_skips_underscore_prefixed_files_regardless_of_django() {
         );
     }
 }
+
+#[test]
+fn literal_dest_names_the_placeholder_of_a_value_option() {
+    let source = r#"
+def add_arguments(self, parser):
+    parser.add_argument('--other', dest='some_dest')
+    parser.add_argument('--tag', dest='tags', action='append')
+    parser.add_argument('--pair', dest='both', nargs=2)
+    parser.add_argument('--explicit', dest='ignored', metavar='FILE')
+    parser.add_argument('--quiet', dest='silent', action='store_true')
+    parser.add_argument('--plain')
+"#;
+    let scanned = scan_source("cmd", source).unwrap();
+    let metavars: Vec<_> = scanned
+        .arguments
+        .iter()
+        .map(|a| a.metadata.metavar.as_deref())
+        .collect();
+    assert_eq!(
+        metavars,
+        [
+            Some("SOME_DEST"),
+            Some("TAGS"),
+            Some("BOTH"),
+            Some("FILE"),
+            None,
+            None
+        ]
+    );
+}

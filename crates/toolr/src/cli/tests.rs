@@ -557,3 +557,19 @@ fn options_default_their_placeholder_to_the_upper_cased_parameter_name() {
     assert_eq!(shown("explicit"), "--explicit <file>");
     assert_eq!(shown("my_pair"), "--my-pair <MY_PAIR> <MY_PAIR>");
 }
+
+#[test]
+fn dashed_option_names_get_an_underscored_placeholder() {
+    let mut cmd = normal_leaf("greet", "jenkins");
+    cmd.arguments = vec![empty_arg("dry-run-id", ArgumentKind::Optional)];
+
+    let mut clap_cmd = build_user_command(&cmd);
+    clap_cmd.build();
+    let shown = clap_cmd
+        .get_arguments()
+        .find(|a| a.get_id() == "dry-run-id")
+        .unwrap()
+        .to_string();
+
+    assert_eq!(shown, "--dry-run-id <DRY_RUN_ID>");
+}

@@ -948,7 +948,7 @@ pub(crate) fn build_user_command(cmd: &toolr_core::manifest::Command) -> Command
         let is_value_option =
             a.get_long().is_some() && !matches!(arg.kind, ArgumentKind::Flag | ArgumentKind::Count);
         if is_value_option {
-            a = a.value_name(arg.name.to_uppercase());
+            a = a.value_name(arg.name.replace('-', "_").to_uppercase());
         }
         a = apply_arg_metadata(a, &arg.metadata);
         c = c.arg(a);
