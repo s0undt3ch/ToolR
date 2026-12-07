@@ -522,3 +522,38 @@ fn parameters_named_like_root_flags_are_ordinary_arguments() {
     assert!(m.get_flag("quiet"));
     assert!(!run.get_flag("quiet") && !run.get_flag("debug"));
 }
+
+#[test]
+fn options_default_their_placeholder_to_the_upper_cased_parameter_name() {
+    let mut cmd = normal_leaf("greet", "jenkins");
+    let mut explicit = empty_arg("explicit", ArgumentKind::Optional);
+    explicit.metadata.metavar = Some("file".into());
+    let mut pair = empty_arg("my_pair", ArgumentKind::FixedArity);
+    pair.long_flag = Some("--my-pair".into());
+    pair.metadata.nargs = Some(toolr_core::manifest::Nargs::Fixed(2));
+    cmd.arguments = vec![
+        empty_arg("my_pos", ArgumentKind::Positional),
+        empty_arg("My_Opt", ArgumentKind::Optional),
+        empty_arg("many_things", ArgumentKind::Repeated),
+        empty_arg("a_flag", ArgumentKind::Flag),
+        explicit,
+        pair,
+    ];
+
+    let mut clap_cmd = build_user_command(&cmd);
+    clap_cmd.build();
+    let shown = |id: &str| {
+        clap_cmd
+            .get_arguments()
+            .find(|a| a.get_id() == id)
+            .unwrap()
+            .to_string()
+    };
+
+    assert_eq!(shown("my_pos"), "<my_pos>");
+    assert_eq!(shown("My_Opt"), "--My-Opt <MY_OPT>");
+    assert!(shown("many_things").starts_with("--many-things <MANY_THINGS>"));
+    assert_eq!(shown("a_flag"), "--a-flag");
+    assert_eq!(shown("explicit"), "--explicit <file>");
+    assert_eq!(shown("my_pair"), "--my-pair <MY_PAIR> <MY_PAIR>");
+}

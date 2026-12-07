@@ -521,7 +521,7 @@ pub(crate) struct PathValueError {
 }
 
 impl PathValueError {
-    /// The message with `shown` as the arg's spelling (clap's `--cfg <cfg>`).
+    /// The message with `shown` as the arg's spelling (clap's `--cfg <CFG>`).
     pub(crate) fn message(&self, shown: &str) -> String {
         let Self { value, reason, .. } = self;
         match &self.origin {

@@ -115,7 +115,7 @@ fn missing_relative_default_errors_naming_repo_root() {
     assert_eq!(output.status.code(), Some(2), "stderr:\n{stderr}");
     assert!(
         stderr.starts_with(
-            "error: default 'tools/missing.toml' for '--cfg <cfg>' (resolved from the repo root "
+            "error: default 'tools/missing.toml' for '--cfg <CFG>' (resolved from the repo root "
         ),
         "stderr:\n{stderr}"
     );
@@ -130,7 +130,7 @@ fn typed_missing_value_from_subdirectory_fails_before_running() {
     assert_eq!(output.status.code(), Some(2), "stderr:\n{stderr}");
     assert!(
         stderr.starts_with(
-            "error: invalid value 'nope.toml' for '--cfg <cfg>': path does not exist: nope.toml"
+            "error: invalid value 'nope.toml' for '--cfg <CFG>': path does not exist: nope.toml"
         ),
         "stderr:\n{stderr}"
     );
@@ -180,7 +180,7 @@ fn bad_env_value_renders_like_clap_naming_the_variable() {
     assert_eq!(output.status.code(), Some(2), "stderr:\n{stderr}");
     assert!(
         stderr.starts_with(
-            "error: invalid value 'nope.toml' for '--cfg <cfg>' (from DEMO_CFG): \
+            "error: invalid value 'nope.toml' for '--cfg <CFG>' (from DEMO_CFG): \
              path does not exist: nope.toml"
         ),
         "stderr:\n{stderr}"
