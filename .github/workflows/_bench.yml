@@ -112,7 +112,10 @@ jobs:
               tar -xzf "$archive" -C "$dest" --strip-components=1
               ;;
             *.zip)
-              unzip -q "$archive" -d "$dest"
+              # The windows-2025 image from 2026-12-13 has no `unzip` in Git Bash; pwsh is always there.
+              # shellcheck disable=SC2016 # $env: is expanded by pwsh, not bash.
+              ARCHIVE="$archive" DEST="$dest" pwsh -NoProfile -Command \
+                'Expand-Archive -LiteralPath $env:ARCHIVE -DestinationPath $env:DEST -Force'
               # `Compress-Archive` retains the top-level dir; flatten
               # so `toolr.exe` lands directly in $dest.
               inner=$(find "$dest" -maxdepth 1 -mindepth 1 -type d | head -n1)
