@@ -67,7 +67,8 @@ def test_every_declared_skill_is_installed(
     # `mise use` exits 0 even when a skill fetch fails, so this is the only check that catches it.
     result = packslip_project.run("skills", "ls", "--json")
     assert result.returncode == 0, result.stderr
-    installed = {skill["name"] for skill in json.loads(result.stdout)}
+    # mise 2026.12.14 also lists its own built-in `mise` skill.
+    installed = {skill["name"] for skill in json.loads(result.stdout) if skill["tool"] != "mise"}
     assert installed == _declared_skill_names(packslip_manifest), result.stderr
 
 
