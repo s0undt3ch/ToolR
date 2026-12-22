@@ -33,6 +33,7 @@ For this example, that path resolves to
 
 1. Write your command modules with the usual `command_group(...)` /
    `@group.command` decorators (see `src/toolr_example_plugin/commands.py`).
+
 2. Generate the manifest:
 
    ```bash
@@ -41,9 +42,11 @@ For this example, that path resolves to
 
    This walks the package's registered command groups and writes the
    manifest next to `__init__.py`. Commit the result.
+
 3. Ensure your build backend ships the manifest in the wheel. For
    hatchling, that's the `force-include` block (above). For setuptools,
    add `include src/<pkg>/toolr-manifest.json` to `MANIFEST.in`.
+
 4. Wire `toolr self build-manifest <pkg> --check` into pre-commit and
    CI so the committed manifest never drifts from the source.
 

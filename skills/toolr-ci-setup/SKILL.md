@@ -212,6 +212,7 @@ stable, in-checkout path is exactly what the `tools/.venv` cache
 (see `cache-tools-venv`) keys on.
 
 - **Using the action?** Do nothing — it sets the env var itself.
+
 - **Running `toolr` in CI *without* the action** (a bare `run:` step,
   which this skill otherwise discourages)? Export it yourself so the
   venv lands somewhere cacheable:
@@ -240,6 +241,7 @@ prompt, so the action also exports **`TOOLR_TRUST_ALL=1`**.
 - **Using the action?** Do nothing, as long as the action ref is at least the
   release that added trust. An older pinned action with a newer `version:`
   doesn't export it; set it yourself there.
+
 - **Running `toolr` in CI *without* the action?** Set it yourself. The
   value must be `1`, `true` or `yes`; toolr does not infer trust from `CI=true`.
 

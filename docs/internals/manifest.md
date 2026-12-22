@@ -126,13 +126,16 @@ the locks no remaining cache entry uses.
 
 - **`kind`** — one of `"positional"`, `"optional"`, `"flag"`,
   `"repeated"` (list[T] keyword), or `"var_positional"` (`*args`).
+
 - **`default`** — string-encoded default value (or `null`). Numeric
   defaults render as e.g. `"5"`; enum-attribute defaults like
   `Operation.ADD` are resolved to the serialised member value
   (`"add"`).
+
 - **`type_annotation`** — textual rendering of the annotation as
   written in source (`"int"`, `"list[str]"`, `"pathlib.Path"`). Used
   for `--help` and diagnostics.
+
 - **`resolved_type`** — structured form of the annotation, drives
   the clap value_parser layer. Shape:
 
@@ -153,6 +156,7 @@ the locks no remaining cache entry uses.
   `file_path`, `directory_path`, `executable_path`,
   `writable_directory_path`) name their filesystem check, if any, in
   the kind itself.
+
 - **`allowed_values`** — for `Literal[...]` / `Enum` types, the
   values clap validates against. Also used by tab completion.
 
@@ -247,6 +251,7 @@ Both hashes use blake3, written as lowercase hex.
   `len(key) as u64 LE || key || 0x01 || <error kind>`, so an unreadable
   scanned file doesn't break every command, and fixing it still triggers
   a rebuild.
+
 - The stat gate: the freshness check stats every input and reuses the
   `digest` in `input_records` without reading the file when all of
   these hold:
@@ -279,6 +284,7 @@ Both hashes use blake3, written as lowercase hex.
     - A fresh manifest is never rewritten, so a file whose stat changed
       without its contents (after `touch`), or that was saved in the
       build's own tick, is reread on each check until the next rebuild.
+
 - Limits of the stat gate:
     - Off Unix, ctime, inode and device aren't available, so a
       same-size edit whose mtime is restored to an older value
@@ -289,6 +295,7 @@ Both hashes use blake3, written as lowercase hex.
       revalidation never happens. An edit made from another NFS client
       can go unnoticed until the attribute cache expires (typically 5
       to 60 seconds).
+
 - `third_party_hash` input: every `toolr-manifest.json` under
   `<tools-venv>/lib/python*/site-packages/*/`
   or `Lib/site-packages/*/` (the Windows layout, looked in on every

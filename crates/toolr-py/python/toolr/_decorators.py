@@ -485,14 +485,14 @@ def command_group(
         # An empty field has no opinion: a later declaration fills it. Of two
         # non-empty values the first wins, and the later one is logged.
         differing = []
-        for field, wanted in fields._asdict().items():
-            current = getattr(group, field)
+        for name, wanted in fields._asdict().items():
+            current = getattr(group, name)
             if not wanted or current == wanted:
                 continue
             if current:
-                differing.append(field)
+                differing.append(name)
             else:
-                force_setattr(group, field, wanted)
+                force_setattr(group, name, wanted)
         if differing:
             log.debug(
                 "Command group '%s' is already declared; ignoring the different %s of this declaration",

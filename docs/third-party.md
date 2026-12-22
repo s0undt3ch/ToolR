@@ -296,6 +296,7 @@ When multiple sources contribute commands with the same name:
   hidden, and toolr warns about it on every run
   (`toolr: warning: ... hiding the one from <pkg>`), so a plugin release
   can't silently change what a local command does.
+
 - **Between third-party packages:** when two or more plugins define the
   same command and your `tools/` doesn't, toolr can't know which one you
   want, so it disables that command. Everything else keeps working.
