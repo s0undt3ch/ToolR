@@ -224,13 +224,16 @@ release, publish to PyPI. This section mirrors `.github/workflows/release.yml` a
     2. No GitHub release: run the same command as the `Create GitHub release` step in
        `release.yml`, with `RELEASE_VERSION=X.Y.Z`, `RELEASE_NOTES=release-notes.md` and `--prerelease`
        in place of `--latest` for an `-rc` version.
+
     3. Files missing on PyPI: Trusted Publishing only works from the workflow. Upload the missing files
        from `dist/` with
        `TWINE_USERNAME=__token__ TWINE_PASSWORD=<token> twine upload --skip-existing dist/<file>`,
        minting a project-scoped token at <https://pypi.org/manage/account/token/> and revoking it
        afterwards. This publishes without the PEP 740 attestations `pypa/gh-action-pypi-publish` adds.
+
     4. "Attest final release artifacts" needs the workflow's OIDC token and can't be redone by hand, so a
        recovered release ships without those attestations.
+
     5. `publish-packslip` runs after a failed `publish-release` and re-signs with `--clobber`. Once the
        release exists, "Re-run failed jobs" is fine, or re-run only `publish-packslip`.
 - **Can't finish** (artifacts expired, PyPI rejected a file, or the missing attestations matter): leave

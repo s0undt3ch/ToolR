@@ -130,14 +130,17 @@ to dodge the metric.
     - `crates/toolr-py/python/toolr/_runner.py::SCHEMA_VERSION`
 
   Each carries a doc comment listing which changes require a bump. CI fails when they disagree.
+
 - **Queue release notes with `toolr release-notes add --text "…"`** for every user-visible change;
   `--append --text` adds to the branch's existing note. Note-only commits use `docs(release-notes): …`.
   Start breaking notes with `**Breaking:**`. When no note is needed, add a `Release-Notes: skip`
   trailer. Pre-check with `toolr release-notes check --base <parent branch>`. Never recreate
   `UNRELEASED.md`. **Never hand-edit `CHANGELOG.md`** — `git-cliff` regenerates it on release from
   Conventional Commits. Full gate rules: [`release-notes/README.md`](release-notes/README.md).
+
 - **Regenerate doc snippets, don't hand-edit them.** `toolr pre-commit regen-doc-snippets`
   captures `toolr` output into `docs/**/*.txt` from `docs/.fixtures/sample-repo/`.
+
 - **Regenerate skill refs after public-surface changes.** `cargo xtask build-skill-refs --check`
   runs first in `mise run test` and CI. Regen with `cargo xtask build-skill-refs` and commit.
   "Public surface" means every `__all__` the generators walk — currently `toolr.__all__` and
@@ -149,17 +152,22 @@ to dodge the metric.
   existing `__all__`, also check by hand whether any skill's prose (not just its generated
   `references/*.md`) mentions that API by name and needs updating — the generator only keeps the
   reference tables current, not the skill's narrative sections.
+
 - **Security fixes bypass the 7-day dependency cooldown.** uv's `exclude-newer` in
   `pyproject.toml` can't tell an advisory fix apart, and Renovate's `uv lock` runs inherit it.
   When a fixed release is under 7 days old, add a per-package entry to `exclude-newer-package`.
   Set the cutoff just past the fixed release's PyPI upload time, so it resolves to exactly that
   release and not anything newer. Then run `uv lock --upgrade-package <pkg>` and drop the entry
   once the release ages out.
+
 - **Stacked PRs use [git-spice](https://abhinav.github.io/git-spice/).** `git-spice branch create`
   and `git-spice branch submit --draft`. Don't `git checkout -b` + `git push` directly.
+
 - **Conventional Commits** (`feat(cli): …`, `fix(parser): …`, `docs(internals): …`).
   `git-cliff` reads these on release.
+
 - **No `--no-verify`** without a stated reason in the commit body. Pre-commit failures are signals.
+
 - **Always run checks through prek** (`prek run <hook-id-or-alias> --all-files`, or
   `prek run --all-files` for the lot), never the tool directly: not `ruff`, `uv run ruff`,
   `cargo fmt`, `cargo clippy`, `uv run mypy` and so on. prek runs the tools mise installs from
@@ -167,13 +175,16 @@ to dodge the metric.
   wrong: `ruff format .` also rewrites Markdown code blocks, and `cargo clippy` skips the lean
   `toolr-core`/`toolr-py` pass. Tests (`cargo test`, `pytest`, `mise run test`) aren't hooks; run
   them directly.
+
 - **Python tests: factory fixtures over bare helpers** for `tmp_path`-based setup. Keep test
   imports top-of-file.
+
 - **Python tests run in random order** (pytest-randomly; replay with
   `uv run pytest --randomly-seed=N`). The root conftest restores the working directory and the
   command-group registry after each test, so tests must not depend on order. A fixture no test requests by name is
   `autouse=True` and `_`-prefixed if it's needed, and deleted if it isn't; one tests request by name
   has no prefix.
+
 - **Regression tests must reproduce the reported shape exactly, not a simplified stand-in.**
   If a fixture built to reproduce a bug report fails and the annotation/config shape looks
   incidental to fix, don't simplify the fixture to make the test pass — that can silently mask a
@@ -182,6 +193,7 @@ to dodge the metric.
   unrelated `allowed_values`-goes-empty bug in the `Optional`-wrapping path that the original
   report's exact shape would have caught). When a fixture built from a bug report doesn't pass,
   treat that as a second finding to fix, not friction to remove.
+
 - **Archive specs as the last implementation step.** When the implementing PR is otherwise ready,
   `git mv specs/<…>-design.md specs/archive/<year>/` (and the matching `-plan.md`). The archive
   move is the final commit before opening the PR — same PR as the implementation, not a follow-up.

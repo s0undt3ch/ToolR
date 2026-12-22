@@ -119,6 +119,7 @@ rename it once (`colour = not no_colour`). For more than two states, use
 - **Group across files.** Pass `group="ci.build"` to `@command` from
   any file; only one file needs to call `command_group("ci.build",
   ...)`.
+
 - **What toolr can read.** It parses `tools/` without running it:
   decorate top-level `def`s, with `group=` and any name as string
   literals. `@command`, `@toolr.command` and
@@ -143,25 +144,30 @@ rename it once (`colour = not no_colour`). For more than two states, use
   `command_group` creates a group when none is registered, so a name-only
   call such as `command_group("ci")` counts too. Only a parameter of the
   enclosing `def` or `lambda` shadows `command_group`.
+
 - **Nested subgroups.** A dotted name (`command_group("docker.image",
   ...)`) attaches under the parent named before the last dot.
+
 - **Help sections.** Build an `ArgSection` at module scope via
   `arg_section("Logging", description="...")`, then attach it via
   `Annotated[bool, arg(help_section=LOGGING)]`. Same `ArgSection`
   object across all members or you'll silently create duplicate
   sections.
+
 - **Calling subprocesses.** Use `ctx.run(...)`; it inherits stderr
   for TTY-aware tools and propagates timeouts. It does not raise on a
   nonzero exit — check `result.returncode`. A signal-killed child has
   `returncode` `-N`, and `ctx.exit(result.returncode)` exits `128 + N`.
   Full signature (timeouts, `capture_output`, streaming) in
   [`references/commands.md#run`](references/commands.md#run).
+
 - **Referencing the repo root.** Use `ctx.repo_root` (a
   [`pathlib.Path`](references/commands.md#context)). It is toolr's
   discovered project root — do **not**
   recompute it from `__file__` (`Path(__file__).parents[N]` and
   friends). That guess breaks the moment the file moves or the command
   is packaged as a plugin, and toolr already knows the answer.
+
 - **Importing sibling `tools/` code.** `tools/` is a PEP 420
   implicit namespace package — no `__init__.py`, and none is wanted.
   toolr puts the repo root on `sys.path` and imports command modules
@@ -170,6 +176,7 @@ rename it once (`colour = not no_colour`). For more than two states, use
   or relative (`from . import helpers`, `from .helpers import render`).
   Either is fine — share helpers this way rather than with `sys.path`
   hacks.
+
 - **Wrapping existing argparse tools.** Don't rewrite a pile of
   argparse scripts or Django management commands as toolr commands.
   Write one dispatcher command that takes a keyword-only
