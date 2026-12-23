@@ -20,3 +20,5 @@ extend-ignore-re = [
 [default.extend-words]
 # The Python CA-bundle package name.
 certifi = "certifi"
+# The GitHub Actions workflow linter (typos would suggest "arbiter").
+arbitre = "arbitre"

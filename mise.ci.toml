@@ -3,7 +3,7 @@
 
 # Uploads test results in `ci.yml`'s `codecov-notify` job.
 [tools."github:codecov/codecov-cli"]
-version = "11.3.2"
+version = "11.4.0"
 
 # Asset autodetection picks the Alpine (musl) build; the runners are glibc.
 [tools."github:codecov/codecov-cli".platforms]

@@ -56,7 +56,7 @@ jobs:
 
     steps:
       - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
         with:
           egress-policy: audit
 
@@ -74,7 +74,7 @@ jobs:
       # Linux builds run in the manylinux container, where maturin installs current stable.
       - name: Set up mise (installs the Rust toolchain locked in mise.toml)
         if: runner.os != 'Linux'
-        uses: jdx/mise-action@236a21c3b91f5db6d4e174b348674a0f0caac06d # v5.2.9
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
           version: ${{ inputs.mise-version }}
           install_args: rust
@@ -119,7 +119,7 @@ jobs:
             ${{ inputs.cache-seed }}|cibw|${{ inputs.wheel-kind }}|${{ runner.os }}|${{ runner.arch }}|${{ matrix.platform.name }}|
 
       - name: Build wheels
-        uses: pypa/cibuildwheel@f9b966cfadf4109556cadc5bb39ddb72d0ce664e # v4.3.5
+        uses: pypa/cibuildwheel@c00fd09edf27d24e38c7ca523f71e198115bee93 # v4.4.0
         env:
           CIBW_ARCHS_LINUX: all
           CIBW_BUILD: ${{ matrix.python }}-${{ matrix.platform.name }}

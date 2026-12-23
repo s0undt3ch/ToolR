@@ -22,10 +22,10 @@ dependencies = [
 ]
 
 [tool.uv]
-# The root `pyproject.toml`'s 7-day `exclude-newer` dependency cooldown is
-# inherited here even though `tools/` sits outside the root workspace. That
-# cooldown exists to let the ecosystem vet third-party releases before we
-# resolve them — but `toolr-py` is *our own* package, published by the same
+# `tools/` sits outside the root workspace, so it doesn't inherit the root
+# `pyproject.toml`'s dependency cooldown. Keep the two values equal.
+exclude-newer = "7 days"
+# `toolr-py` is *our own* package, published by the same
 # release that builds the `toolr` binary CI dogfoods this venv against. A
 # 7-day lag between the two means every schema-bumping release breaks this
 # venv's dispatch contract against `main`'s freshly-built binary for up to a
