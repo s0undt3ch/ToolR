@@ -33,10 +33,10 @@ def _declared_skill_names(manifest: dict[str, Any]) -> set[str]:
     return {resource["name"] for resource in _declared(manifest, "skill")}
 
 
-def _shell_missing(reason: str) -> NoReturn:
-    # CI installs the shells, so a missing one there is a broken setup, not a skip.
-    if os.environ.get("TOOLR_SMOKE_REQUIRE_SHELLS"):
-        pytest.fail(f"{reason}, but TOOLR_SMOKE_REQUIRE_SHELLS is set")
+def _shell_missing(shell: str, reason: str) -> NoReturn:
+    # CI installs the shells it lists, so a missing one there is a broken setup, not a skip.
+    if shell in os.environ.get("TOOLR_SMOKE_REQUIRE_SHELLS", "").split():
+        pytest.fail(f"{reason}, but TOOLR_SMOKE_REQUIRE_SHELLS lists {shell}")
     pytest.skip(reason)
 
 
@@ -99,7 +99,7 @@ def test_bash_completion_completes(packslip_project: MiseProject, tmp_path: Path
     bash = shutil.which("bash")
     bash_completion = next((path for path in BASH_COMPLETION_SCRIPTS if path.is_file()), None)
     if bash is None or bash_completion is None:
-        _shell_missing("bash with bash-completion not available")
+        _shell_missing("bash", "bash with bash-completion not available")
     script = tmp_path / "toolr.bash"
     script.write_text(packslip_project.run("completion", "bash", "--tool", "toolr").stdout)
     # Emulates readline on `toolr self <TAB>`: the completion function gets (cmd, cur, prev).
@@ -127,7 +127,7 @@ def test_bash_completion_completes(packslip_project: MiseProject, tmp_path: Path
 def test_fish_completion_completes(packslip_project: MiseProject, tmp_path: Path) -> None:
     fish = shutil.which("fish")
     if fish is None:
-        _shell_missing("fish not available")
+        _shell_missing("fish", "fish not available")
     script = tmp_path / "toolr.fish"
     script.write_text(packslip_project.run("completion", "fish", "--tool", "toolr").stdout)
     result = subprocess.run(  # noqa: S603
@@ -150,7 +150,7 @@ def test_zsh_completion_script_parses(packslip_project: MiseProject, tmp_path: P
     # `toolr __complete`, is shared with bash and fish, which the tests above exercise.
     zsh = shutil.which("zsh")
     if zsh is None:
-        _shell_missing("zsh not available")
+        _shell_missing("zsh", "zsh not available")
     script = tmp_path / "_toolr"
     script.write_text(packslip_project.run("completion", "zsh", "--tool", "toolr").stdout)
     result = subprocess.run(  # noqa: S603

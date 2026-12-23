@@ -279,10 +279,11 @@ jobs:
           sudo apt-get install -y --no-install-recommends bash-completion fish zsh
       # macOS ships bash 3.2 without bash-completion, and no fish.
       # bash-completion 2 needs bash 4.2+, so put Homebrew's bash first.
+      # Homebrew has no Intel bottles, so fish would build from source and outrun the timeout.
       - name: Install shells for the completion tests (macOS)
         if: runner.os == 'macOS'
         run: |
-          brew install bash bash-completion@2 fish
+          brew install bash bash-completion@2 ${{ runner.arch == 'ARM64' && 'fish' || '' }}
           echo "$(brew --prefix)/bin" >> "$GITHUB_PATH"
       # Not `@latest`: mise holds a fresh release back from `latest` for a
       # while, so a run right after a release would test the previous one.
@@ -308,7 +309,10 @@ jobs:
           # Anonymous GitHub API calls hit the rate limit, and mise then
           # silently drops packslip skills.
           GITHUB_TOKEN: ${{ github.token }}
-          TOOLR_SMOKE_REQUIRE_SHELLS: ${{ runner.os != 'Windows' && '1' || '' }}
+          TOOLR_SMOKE_REQUIRE_SHELLS: >-
+            ${{ runner.os == 'Windows' && ' '
+            || (runner.os == 'macOS' && runner.arch != 'ARM64') && 'bash zsh'
+            || 'bash fish zsh' }}
         run: |
           : "${TOOLR_SMOKE_VERSION:?not set by the resolve step}"
           uv run --no-sync pytest -ra -v --color=yes --confcutdir=tests/distribution tests/distribution/mise/
