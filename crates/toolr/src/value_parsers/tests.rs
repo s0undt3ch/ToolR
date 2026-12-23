@@ -705,7 +705,7 @@ fn email_parser_validates_addresses() {
             .try_get_matches_from(["test", "--v", "not-an-email"])
             .is_err()
     );
-    // email_address 0.3 limits domain labels to RFC 1034 characters and literals to IP addresses.
+    // email_address limits domain labels to RFC 1034 characters and literals to IP addresses.
     for invalid in ["a@my_host.example", "a@a+b.com", "a@[bogus]"] {
         assert!(
             cmd.clone()
