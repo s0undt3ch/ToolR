@@ -4,7 +4,7 @@
 #
 # Usage:
 #   curl -fsSL https://raw.githubusercontent.com/s0undt3ch/ToolR/main/installation/install.sh | sh
-#   curl -fsSL ...install.sh | sh -s -- --version 1.2.3 --triple x86_64-apple-darwin
+#   curl -fsSL ...install.sh | sh -s -- --version 1.2.3 --triple aarch64-apple-darwin
 set -eu
 
 REPO="${TOOLR_REPO:-s0undt3ch/ToolR}"
@@ -94,8 +94,8 @@ detect_triple() {
       ;;
     Darwin)
       case "$uname_m" in
-        x86_64) printf 'x86_64-apple-darwin' ;;
         arm64|aarch64) printf 'aarch64-apple-darwin' ;;
+        x86_64) err "Intel macOS is not supported; toolr ships for Apple silicon only" ;;
         *) err "unsupported macOS architecture: $uname_m" ;;
       esac
       ;;
