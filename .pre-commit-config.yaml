@@ -20,7 +20,7 @@ repos:
       - id: check-ast             # Simply check whether files parse as valid python.
 
   - repo: https://github.com/s0undt3ch/pre-commit-hooks
-    rev: v1.4.0
+    rev: v1.9.0
     hooks:
       # One pass: pin any unpinned `uses:` ref to a SHA AND verify that
       # every already-pinned ref still matches the SHA its `# <tag>` comment
