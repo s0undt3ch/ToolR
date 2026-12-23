@@ -63,14 +63,14 @@ def test_install_sh_detects_host_triple_on_dry_run() -> None:
 
 @pytest.fixture
 def fake_darwin_x86_64(tmp_path: Path) -> Callable[[str], dict[str, str]]:
-    """Return an env whose `uname` reports Darwin x86_64 and whose `sysctl` reports `hw.optional.arm64`."""
+    """Return an env whose `uname` reports Darwin x86_64 and whose `sysctl` runs the given body."""
 
-    def make(arm64: str) -> dict[str, str]:
+    def make(sysctl: str) -> dict[str, str]:
         bin_dir = tmp_path / "bin"
         bin_dir.mkdir(exist_ok=True)
         for name, body in (
             ("uname", 'case "$1" in -s) echo Darwin ;; -m) echo x86_64 ;; esac'),
-            ("sysctl", f"echo {arm64}"),
+            ("sysctl", sysctl),
         ):
             stub = bin_dir / name
             stub.write_text(f"#!/bin/sh\n{body}\n")
@@ -90,10 +90,13 @@ def _dry_run_detected(env: dict[str, str]) -> subprocess.CompletedProcess[str]:
     )
 
 
+# Intel hardware lacks the `hw.optional.arm64` key, so sysctl fails there.
+@pytest.mark.parametrize("sysctl", ["echo 0", "echo 'unknown oid' >&2; exit 1"])
 def test_install_sh_rejects_intel_macos(
     fake_darwin_x86_64: Callable[[str], dict[str, str]],
+    sysctl: str,
 ) -> None:
-    result = _dry_run_detected(fake_darwin_x86_64("0"))
+    result = _dry_run_detected(fake_darwin_x86_64(sysctl))
     assert result.returncode != 0
     assert "Intel macOS is not supported" in result.stderr
 
@@ -101,6 +104,6 @@ def test_install_sh_rejects_intel_macos(
 def test_install_sh_picks_apple_silicon_under_rosetta(
     fake_darwin_x86_64: Callable[[str], dict[str, str]],
 ) -> None:
-    result = _dry_run_detected(fake_darwin_x86_64("1"))
+    result = _dry_run_detected(fake_darwin_x86_64("echo 1"))
     assert result.returncode == 0, result.stderr
     assert "triple:  aarch64-apple-darwin" in result.stderr
