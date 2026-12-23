@@ -248,7 +248,7 @@ prek run --all-files
 prek run rumdl --files docs/internals/manifest.md
 ```
 
-Hooks include `ruff`, `mypy`, `clippy`, `rumdl`, `typos`, `jactionlint`,
+Hooks include `ruff`, `mypy`, `clippy`, `rumdl`, `typos`, `arbitre`,
 `shellcheck`, plus the project-local hooks, which run the `toolr pre-commit` commands under
 `tools/precommit/` (for example the `regen-doc-snippets` hook).
 `pin-github-actions` comes from `s0undt3ch/pre-commit-hooks`.
