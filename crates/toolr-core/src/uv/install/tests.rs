@@ -307,6 +307,7 @@ fn host_asset_for_non_linux_ignores_libc() {
 fn host_asset_for_unknown_combo_returns_none() {
     assert_eq!(host_asset_for("freebsd", "x86_64", LinuxLibc::Gnu), None);
     assert_eq!(host_asset_for("linux", "riscv64", LinuxLibc::Gnu), None);
+    assert_eq!(host_asset_for("macos", "x86_64", LinuxLibc::Gnu), None);
 }
 
 #[test]

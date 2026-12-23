@@ -95,7 +95,14 @@ detect_triple() {
     Darwin)
       case "$uname_m" in
         arm64|aarch64) printf 'aarch64-apple-darwin' ;;
-        x86_64) err "Intel macOS is not supported; toolr ships for Apple silicon only" ;;
+        # A shell under Rosetta reports x86_64 on Apple silicon, so ask the hardware.
+        x86_64)
+          if [ "$(sysctl -n hw.optional.arm64 2>/dev/null)" = 1 ]; then
+            printf 'aarch64-apple-darwin'
+          else
+            err "Intel macOS is not supported; toolr ships for Apple silicon only"
+          fi
+          ;;
         *) err "unsupported macOS architecture: $uname_m" ;;
       esac
       ;;
