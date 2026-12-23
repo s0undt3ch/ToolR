@@ -25,8 +25,8 @@ git-cliff = "2.14.2"
 # `minimal`, which ships no clippy. Pin the profile and add the
 # components the pre-commit hooks (clippy) and contributors
 # (rustfmt) need so the toolchain is identical everywhere.
-rust = { version = "1.99.1", profile = "minimal", components = "clippy,rustfmt" }
-uv = { version = "0.13.13" }
+rust = { version = "1.100.1", profile = "minimal", components = "clippy,rustfmt" }
+uv = { version = "0.14.0" }
 prek = "0.6.2"
 "cargo:cargo-edit" = "0.13.14"
 # Rust coverage in CI (`_test.yml`); a prebuilt binary, so no from-source compile.
