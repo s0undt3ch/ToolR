@@ -44,12 +44,7 @@ def test_install_sh_dry_run_runs_and_exits_zero() -> None:
 
 
 def test_install_sh_detects_host_triple_on_dry_run() -> None:
-    result = subprocess.run(  # noqa: S603
-        [_sh(), str(INSTALL_SH), "--dry-run", "--version", "0.0.0"],
-        check=False,
-        capture_output=True,
-        text=True,
-    )
+    result = _dry_run_detected(None)
     assert result.returncode == 0, result.stderr
     # Auto-detected triple includes a known suffix.
     assert any(
@@ -80,7 +75,7 @@ def fake_darwin_x86_64(tmp_path: Path) -> Callable[[str], dict[str, str]]:
     return make
 
 
-def _dry_run_detected(env: dict[str, str]) -> subprocess.CompletedProcess[str]:
+def _dry_run_detected(env: dict[str, str] | None) -> subprocess.CompletedProcess[str]:
     return subprocess.run(  # noqa: S603
         [_sh(), str(INSTALL_SH), "--dry-run", "--version", "0.0.0"],
         check=False,
