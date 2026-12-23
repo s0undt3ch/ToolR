@@ -215,7 +215,7 @@ fn prune_all_quiet_real_run_removes_silently() {
     let tmp = TempDir::new().unwrap();
     let mut out: Vec<u8> = Vec::new();
     let rep = &mut Report::new(&mut out, true, false);
-    prune_all(
+    let rc = prune_all(
         tmp.path(),
         two_entries(tmp.path()),
         true,
@@ -223,6 +223,7 @@ fn prune_all_quiet_real_run_removes_silently() {
         rep,
     )
     .unwrap();
+    assert_eq!(rc, ExitCode::SUCCESS);
     assert!(out.is_empty(), "got {}", String::from_utf8_lossy(&out));
     assert!(!tmp.path().join("repo-a").exists());
     assert!(!tmp.path().join("repo-b").exists());
@@ -233,7 +234,7 @@ fn prune_all_quiet_dry_run_keeps_result_lines() {
     let tmp = TempDir::new().unwrap();
     let mut out: Vec<u8> = Vec::new();
     let rep = &mut Report::new(&mut out, true, true);
-    prune_all(
+    let rc = prune_all(
         tmp.path(),
         two_entries(tmp.path()),
         true,
@@ -241,6 +242,7 @@ fn prune_all_quiet_dry_run_keeps_result_lines() {
         rep,
     )
     .unwrap();
+    assert_eq!(rc, ExitCode::SUCCESS);
     let s = String::from_utf8(out).unwrap();
     assert_eq!(s.matches("DRY-RUN would remove").count(), 2, "got {s}");
     assert!(s.contains("would free"));
@@ -252,8 +254,9 @@ fn prune_all_quiet_empty_is_silent() {
     let tmp = TempDir::new().unwrap();
     let mut out: Vec<u8> = Vec::new();
     let rep = &mut Report::new(&mut out, true, false);
-    prune_all(tmp.path(), vec![], true, confirm_destroy_all, rep).unwrap();
+    let rc = prune_all(tmp.path(), vec![], true, confirm_destroy_all, rep).unwrap();
     assert!(out.is_empty(), "got {}", String::from_utf8_lossy(&out));
+    assert_eq!(rc, ExitCode::SUCCESS);
 }
 
 #[test]
@@ -261,8 +264,9 @@ fn prune_all_quiet_dry_run_empty_still_reports() {
     let tmp = TempDir::new().unwrap();
     let mut out: Vec<u8> = Vec::new();
     let rep = &mut Report::new(&mut out, true, true);
-    prune_all(tmp.path(), vec![], true, confirm_destroy_all, rep).unwrap();
+    let rc = prune_all(tmp.path(), vec![], true, confirm_destroy_all, rep).unwrap();
     let s = String::from_utf8(out).unwrap();
+    assert_eq!(rc, ExitCode::SUCCESS);
     assert!(s.contains("no cache entries to remove"), "got {s}");
 }
 
@@ -290,7 +294,7 @@ fn prune_all_declined_prompt_reports_abort() {
     let tmp = TempDir::new().unwrap();
     let mut out: Vec<u8> = Vec::new();
     let rep = &mut Report::new(&mut out, false, false);
-    prune_all(
+    let rc = prune_all(
         tmp.path(),
         two_entries(tmp.path()),
         false,
@@ -298,6 +302,7 @@ fn prune_all_declined_prompt_reports_abort() {
         rep,
     )
     .unwrap();
+    assert_eq!(rc, ExitCode::SUCCESS);
     let s = String::from_utf8(out).unwrap();
     assert!(s.contains("aborted, nothing removed"), "got {s}");
     assert!(tmp.path().join("repo-a").exists());
@@ -314,8 +319,9 @@ fn prune_classified_quiet_real_run_removes_silently() {
     };
     let mut out: Vec<u8> = Vec::new();
     let rep = &mut Report::new(&mut out, true, false);
-    prune_classified(tmp.path(), classification, rep).unwrap();
+    let rc = prune_classified(tmp.path(), classification, rep).unwrap();
     assert!(out.is_empty(), "got {}", String::from_utf8_lossy(&out));
+    assert_eq!(rc, ExitCode::SUCCESS);
     assert!(!dir.exists());
 }
 
@@ -330,8 +336,9 @@ fn prune_classified_quiet_dry_run_keeps_tagged_lines() {
     };
     let mut out: Vec<u8> = Vec::new();
     let rep = &mut Report::new(&mut out, true, true);
-    prune_classified(tmp.path(), classification, rep).unwrap();
+    let rc = prune_classified(tmp.path(), classification, rep).unwrap();
     let s = String::from_utf8(out).unwrap();
+    assert_eq!(rc, ExitCode::SUCCESS);
     assert!(s.contains("DRY-RUN ORPHAN"), "got {s}");
     assert!(s.contains("would free"));
     assert!(dir.exists());
@@ -342,8 +349,9 @@ fn prune_classified_quiet_nothing_to_prune_is_silent() {
     let tmp = TempDir::new().unwrap();
     let mut out: Vec<u8> = Vec::new();
     let rep = &mut Report::new(&mut out, true, false);
-    prune_classified(tmp.path(), Classification::default(), rep).unwrap();
+    let rc = prune_classified(tmp.path(), Classification::default(), rep).unwrap();
     assert!(out.is_empty(), "got {}", String::from_utf8_lossy(&out));
+    assert_eq!(rc, ExitCode::SUCCESS);
 }
 
 #[test]
@@ -351,8 +359,9 @@ fn prune_classified_quiet_dry_run_nothing_to_prune_still_reports() {
     let tmp = TempDir::new().unwrap();
     let mut out: Vec<u8> = Vec::new();
     let rep = &mut Report::new(&mut out, true, true);
-    prune_classified(tmp.path(), Classification::default(), rep).unwrap();
+    let rc = prune_classified(tmp.path(), Classification::default(), rep).unwrap();
     let s = String::from_utf8(out).unwrap();
+    assert_eq!(rc, ExitCode::SUCCESS);
     assert!(s.contains("nothing to prune"), "got {s}");
 }
 

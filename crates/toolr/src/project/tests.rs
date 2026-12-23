@@ -60,7 +60,7 @@ fn run_project_init_yes_all_overwrites_conflicts() {
     let store = TrustDir::new();
 
     let opts = init_opts();
-    run_project_init(
+    let rc = run_project_init(
         tmp.path(),
         &opts,
         /*force=*/ false,
@@ -71,6 +71,7 @@ fn run_project_init_yes_all_overwrites_conflicts() {
         &mut |_| unreachable!("confirm should not be called when yes_all=true"),
     )
     .unwrap();
+    assert_eq!(rc, ExitCode::SUCCESS);
 
     let content = fs::read_to_string(tools.join("pyproject.toml")).unwrap();
     assert!(content.contains(r#"name = "tools""#));
@@ -87,7 +88,7 @@ fn run_project_init_confirm_no_preserves_conflicts() {
     let store = TrustDir::new();
 
     let opts = init_opts();
-    run_project_init(
+    let rc = run_project_init(
         tmp.path(),
         &opts,
         /*force=*/ false,
@@ -98,6 +99,7 @@ fn run_project_init_confirm_no_preserves_conflicts() {
         &mut |_| Ok(false), // always decline
     )
     .unwrap();
+    assert_eq!(rc, ExitCode::SUCCESS);
 
     assert_eq!(
         fs::read_to_string(tools.join("pyproject.toml")).unwrap(),
@@ -116,7 +118,7 @@ fn run_project_init_confirm_selectively_overwrites() {
     let store = TrustDir::new();
 
     let opts = init_opts();
-    run_project_init(
+    let rc = run_project_init(
         tmp.path(),
         &opts,
         /*force=*/ false,
@@ -130,6 +132,7 @@ fn run_project_init_confirm_selectively_overwrites() {
         },
     )
     .unwrap();
+    assert_eq!(rc, ExitCode::SUCCESS);
 
     let pyproject = fs::read_to_string(tools.join("pyproject.toml")).unwrap();
     assert!(
