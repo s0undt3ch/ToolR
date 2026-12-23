@@ -701,9 +701,27 @@ fn email_parser_validates_addresses() {
             .is_ok()
     );
     assert!(
-        cmd.try_get_matches_from(["test", "--v", "not-an-email"])
+        cmd.clone()
+            .try_get_matches_from(["test", "--v", "not-an-email"])
             .is_err()
     );
+    // email_address 0.3 limits domain labels to RFC 1034 characters and literals to IP addresses.
+    for invalid in ["a@my_host.example", "a@a+b.com", "a@[bogus]"] {
+        assert!(
+            cmd.clone()
+                .try_get_matches_from(["test", "--v", invalid])
+                .is_err(),
+            "{invalid} should be rejected"
+        );
+    }
+    for valid in ["a@[127.0.0.1]", "a@[::1]", "a@münchen.de"] {
+        assert!(
+            cmd.clone()
+                .try_get_matches_from(["test", "--v", valid])
+                .is_ok(),
+            "{valid} should be accepted"
+        );
+    }
 }
 
 #[test]
