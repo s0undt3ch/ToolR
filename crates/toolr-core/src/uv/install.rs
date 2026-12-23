@@ -183,7 +183,6 @@ pub(crate) fn host_asset_for(
             },
             "tar.gz",
         )),
-        ("macos", "x86_64") => Some(("uv-x86_64-apple-darwin", "tar.gz")),
         ("macos", "aarch64") => Some(("uv-aarch64-apple-darwin", "tar.gz")),
         ("windows", "x86_64") => Some(("uv-x86_64-pc-windows-msvc", "zip")),
         _ => None,

@@ -189,8 +189,16 @@ runs:
           macOS)
             arch=$(uname -m)
             case "$arch" in
-              x86_64) triple="x86_64-apple-darwin" ;;
               arm64|aarch64) triple="aarch64-apple-darwin" ;;
+              # A shell under Rosetta reports x86_64 on Apple silicon, so ask the hardware.
+              # Same check as install.sh's detect_triple, which has the tests.
+              x86_64)
+                if [ "$(sysctl -n hw.optional.arm64 2>/dev/null)" = 1 ]; then
+                  triple="aarch64-apple-darwin"
+                else
+                  echo "setup-toolr: Intel macOS is not supported; toolr ships for Apple silicon only" >&2; exit 1
+                fi
+                ;;
               *) echo "setup-toolr: unsupported macOS arch '$arch'" >&2; exit 1 ;;
             esac
             ext=tar.gz

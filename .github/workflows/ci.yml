@@ -206,7 +206,7 @@ jobs:
     # x86_64-pc-windows-msvc — so downstream tests + the docs job can
     # download the standalone `toolr` binary as an artifact instead of
     # paying for a per-job `cargo build --release`. release.yml builds
-    # the same workflow with the full 5-triple matrix.
+    # the same workflow with the full 4-triple matrix.
     needs:
       - prepare-ci
       - prepare-release

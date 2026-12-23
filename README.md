@@ -90,7 +90,7 @@ This installs the `toolr` binary into whatever venv `pip` is pointing at.
 scaffolds for you (where it's declared in `tools/pyproject.toml` and materialised via `uv sync`).
 See "Two wheels, two roles" above for the split.
 
-### curl | sh (Linux + macOS)
+### curl | sh (Linux + Apple silicon macOS)
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/s0undt3ch/ToolR/main/installation/install.sh | sh
