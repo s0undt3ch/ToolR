@@ -24,7 +24,7 @@ libc = "0.2"
 dunce = "1"
 email_address = "0.3"
 pep440_rs = "0.7"
-walkdir = "2"
+walkdir = "3"
 ruff_python_parser = { git = "https://github.com/astral-sh/ruff", tag = "0.17.8" }
 ruff_python_ast    = { git = "https://github.com/astral-sh/ruff", tag = "0.17.8" }
 ruff_text_size     = { git = "https://github.com/astral-sh/ruff", tag = "0.17.8" }
