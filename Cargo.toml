@@ -22,7 +22,7 @@ uuid = { version = "1", features = ["v4", "serde"] }
 getrandom = "0.4"
 libc = "0.2"
 dunce = "1"
-email_address = "0.2"
+email_address = "0.3"
 pep440_rs = "0.7"
 walkdir = "2"
 ruff_python_parser = { git = "https://github.com/astral-sh/ruff", tag = "0.17.8" }
