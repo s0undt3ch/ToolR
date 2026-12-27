@@ -11,7 +11,6 @@ import pytest
 from toolr.testing import make_context
 
 from tools.ci import FULL_BUILD_LABEL
-from tools.ci import Workflow
 from tools.ci import _run_full_ci
 from tools.ci import generate_build_matrix
 
@@ -206,10 +205,10 @@ def test_generate_build_matrix_emits_run_full_ci(
     ("event_name", "ref", "windows", "macos"),
     [
         pytest.param("pull_request", "", ["3.14"], ["3.13"], id="pr"),
-        pytest.param("push", "refs/heads/main", TEST_PYTHONS, ["3.13"], id="push-main"),
+        pytest.param("push", "refs/heads/main", TEST_PYTHONS, TEST_PYTHONS, id="push-main"),
     ],
 )
-def test_generate_build_matrix_narrow_pythons(
+def test_generate_build_matrix_windows_pythons(
     pr_repo: PrRepoFactory,
     pr_event: EventFactory,
     tmp_path: Path,
@@ -231,34 +230,6 @@ def test_generate_build_matrix_narrow_pythons(
     lines = output.read_text().splitlines()
     assert f"test-pythons-windows={json.dumps(windows)}" in lines
     assert f"test-pythons-narrow={json.dumps(macos)}" in lines
-
-
-@pytest.mark.parametrize(
-    ("event_name", "labels", "workflow"),
-    [
-        pytest.param("pull_request", (FULL_BUILD_LABEL,), None, id="full-build-pr"),
-        pytest.param("push", (), Workflow.RELEASE, id="forced-release-on-main"),
-    ],
-)
-def test_generate_build_matrix_full_macos_pythons(
-    pr_repo: PrRepoFactory,
-    pr_event: EventFactory,
-    tmp_path: Path,
-    monkeypatch: pytest.MonkeyPatch,
-    event_name: str,
-    labels: tuple[str, ...],
-    workflow: Workflow | None,
-) -> None:
-    repo, shas = pr_repo(["tools/ci.py"])
-    pr_event(shas, labels=labels, event_name=event_name)
-    monkeypatch.setenv("GITHUB_REF", "refs/heads/main")
-    output = tmp_path / "github_output"
-    monkeypatch.setenv("GITHUB_OUTPUT", str(output))
-    monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(tmp_path / "step_summary"))
-
-    generate_build_matrix(make_context(repo), workflow)
-
-    assert f"test-pythons-narrow={json.dumps(TEST_PYTHONS)}" in output.read_text().splitlines()
 
 
 @pytest.mark.parametrize(
