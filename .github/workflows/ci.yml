@@ -56,6 +56,7 @@ jobs:
       test-pythons-windows: ${{ steps.generate-build-matrix.outputs.test-pythons-windows }}
       run-full-bench: ${{ steps.generate-build-matrix.outputs.run-full-bench }}
       run-full-ci: ${{ steps.generate-build-matrix.outputs.run-full-ci }}
+      run-macos-packaging: ${{ steps.generate-build-matrix.outputs.run-macos-packaging }}
       # Mirrors env.CACHE_SEED / env.MISE_VERSION. Exposed as outputs so
       # reusable workflows can read them via `needs.prepare-ci.outputs.*`
       # (the `env` context is not allowed in workflow-call `with:` blocks).
@@ -426,6 +427,8 @@ jobs:
 
   build-binary-wheel-macos:
     name: Build (binary wheel)
+    # Skipped on ordinary PRs, and `test-distribution-macos` with it: macOS runners are scarce.
+    if: needs.prepare-ci.outputs.run-macos-packaging == 'true'
     needs:
       - prepare-ci
       - prepare-release
@@ -719,6 +722,7 @@ jobs:
   check-dist:
     name: Check distributions
     needs:
+      - prepare-ci
       - prepare-release
       - build-binary-wheel-linux
       - build-py-wheel-linux
@@ -726,6 +730,10 @@ jobs:
       - build-py-wheel-windows
       - build-binary-wheel-macos
       - build-py-wheel-macos
+    # Still runs when `build-binary-wheel-macos` is skipped.
+    if: >-
+      ${{ !cancelled() && !failure() && needs.prepare-ci.outputs.run-full-ci == 'true'
+      && needs.prepare-release.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

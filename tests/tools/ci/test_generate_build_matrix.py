@@ -259,3 +259,33 @@ def test_generate_build_matrix_full_macos_pythons(
     generate_build_matrix(make_context(repo), workflow)
 
     assert f"test-pythons-narrow={json.dumps(TEST_PYTHONS)}" in output.read_text().splitlines()
+
+
+@pytest.mark.parametrize(
+    ("event_name", "ref", "labels", "expected"),
+    [
+        pytest.param("pull_request", "", (), "false", id="pr"),
+        pytest.param("pull_request", "", (FULL_BUILD_LABEL,), "true", id="full-build-pr"),
+        pytest.param("push", "refs/heads/main", (), "true", id="push-main"),
+    ],
+)
+def test_generate_build_matrix_macos_packaging(
+    pr_repo: PrRepoFactory,
+    pr_event: EventFactory,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    event_name: str,
+    ref: str,
+    labels: tuple[str, ...],
+    expected: str,
+) -> None:
+    repo, shas = pr_repo(["tools/ci.py"])
+    pr_event(shas, labels=labels, event_name=event_name)
+    monkeypatch.setenv("GITHUB_REF", ref)
+    output = tmp_path / "github_output"
+    monkeypatch.setenv("GITHUB_OUTPUT", str(output))
+    monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(tmp_path / "step_summary"))
+
+    generate_build_matrix(make_context(repo))
+
+    assert f"run-macos-packaging={expected}" in output.read_text().splitlines()

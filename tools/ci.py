@@ -414,6 +414,9 @@ def generate_build_matrix(
       - `run-full-bench` — `true`/`false`: whether ci.yml's macOS + Windows
         bench jobs run (push to `main` or a `full-bench`-labelled PR). The
         Linux bench always runs; this only gates the other two.
+      - `run-macos-packaging` — `true`/`false`: whether ci.yml builds the
+        macOS binary wheel and runs the macOS distribution test. `true` in
+        release mode only, to keep ordinary PRs off scarce macOS runners.
       - `run-full-ci` — `true`/`false`: whether ci.yml's build, test, docs
         and bench jobs run. `false` only for a PR that changes nothing
         but CI-inert paths (`specs/`, agent docs, lint configs) and carries
@@ -466,6 +469,7 @@ def generate_build_matrix(
         "test-pythons-windows": test_pythons_windows,
         "run-full-bench": run_full_bench,
         "run-full-ci": run_full_ci,
+        "run-macos-packaging": full_range,
     }
 
     github_output = os.environ.get("GITHUB_OUTPUT")
@@ -504,6 +508,7 @@ def generate_build_matrix(
         wfh.write(f"- Test interpreters (Linux): `{', '.join(test_pythons)}`\n")
         wfh.write(f"- Test interpreters (macOS): `{', '.join(test_pythons_narrow)}`\n")
         wfh.write(f"- Test interpreters (Windows): `{', '.join(test_pythons_windows)}`\n\n")
+        wfh.write(f"- macOS packaging jobs: `{json.dumps(full_range)}`\n\n")
         wfh.write("### Benchmarks\n\n")
         wfh.write(
             f"- Full suite (macOS + Windows): `{json.dumps(run_full_bench)}` — {bench_reason}\n\n"
