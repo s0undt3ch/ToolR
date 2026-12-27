@@ -42,7 +42,7 @@ Installs the `toolr` binary into whatever venv `pip` is pointing at.
 belongs in the per-repo tools venv that `toolr project init`
 scaffolds for you.
 
-### curl | sh (Linux + macOS)
+### curl | sh (Linux + Apple silicon macOS)
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/s0undt3ch/ToolR/main/installation/install.sh | sh

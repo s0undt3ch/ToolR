@@ -48,8 +48,8 @@ python.uv_venv_auto = true
 # with per-platform checksums and pre-resolved URLs. Refresh via
 # `mise upgrade && mise lock`; bare `mise lock` already targets the
 # seven "common platforms" mise considers default (linux/macos
-# x64+arm64, plus linux musl and windows x64) — the exact set CI
-# runs on — so no `--platform` argument is needed when re-locking.
+# x64+arm64, plus linux musl and windows x64). CI runs on all of them
+# but macOS x64, so no `--platform` argument is needed when re-locking.
 # Commit `mise.lock` alongside this file.
 #
 # CI enforcement is automatic: `jdx/mise-action` detects the

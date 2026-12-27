@@ -151,12 +151,6 @@ _BINARY_ARCHIVE_TRIPLES: list[dict[str, object]] = [
         "display-name": "macOS",
     },
     {
-        "triple": "x86_64-apple-darwin",
-        "runner": "macos-15-intel",
-        "archive": "tar.gz",
-        "display-name": "macOS",
-    },
-    {
         "triple": "x86_64-pc-windows-msvc",
         "runner": "windows-latest",
         "archive": "zip",
@@ -178,7 +172,6 @@ _CI_BINARY_ARCHIVE_TRIPLE_NAMES = frozenset(
 
 _WHEEL_PLATFORM_MATRIX: dict[str, list[dict[str, str]]] = {
     "macos": [
-        {"name": "macosx_x86_64", "os": "macos-15-intel"},
         {"name": "macosx_arm64", "os": "macos-15"},
     ],
     "windows": [

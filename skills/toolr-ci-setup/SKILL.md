@@ -128,7 +128,7 @@ jobs:
 ```
 
 The action ships binaries for `x86_64`/`aarch64` Linux (musl, static —
-runs on glibc hosts too), `x86_64`/`aarch64` macOS, and `x86_64`
+runs on glibc hosts too), Apple silicon macOS, and `x86_64`
 Windows. The right archive is selected automatically from `RUNNER_OS` +
 `uname -m`.
 

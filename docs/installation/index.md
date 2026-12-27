@@ -57,7 +57,7 @@ belongs in the per-repo tools venv that `toolr project init`
 scaffolds for you. `python -m toolr` was removed in the rust
 front-end rewrite; use the `toolr` executable instead.
 
-### curl | sh (Linux + macOS)
+### curl | sh (Linux + Apple silicon macOS)
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/s0undt3ch/ToolR/main/installation/install.sh | sh
@@ -160,7 +160,7 @@ approve the install in advance:
   is found, and does nothing when a usable one already is.
 
 Toolr downloads prebuilt uv binaries for Linux (x86_64 and aarch64),
-macOS (x86_64 and Apple silicon) and Windows (x86_64). On other hosts,
+macOS (Apple silicon) and Windows (x86_64). On other hosts,
 install uv yourself. Toolr unpacks the download itself, so the host
 needs no `tar` or `unzip`.
 

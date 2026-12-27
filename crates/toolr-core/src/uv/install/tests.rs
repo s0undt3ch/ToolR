@@ -242,7 +242,7 @@ fn consent_mode_from_env_reads_toolr_auto_sync_and_its_alias() {
 fn host_asset_returns_a_known_triple_or_none() {
     let result = host_asset();
     match (std::env::consts::OS, std::env::consts::ARCH) {
-        ("linux" | "macos" | "windows", "x86_64" | "aarch64") => {
+        ("linux" | "windows", "x86_64" | "aarch64") | ("macos", "aarch64") => {
             assert!(result.is_some());
             let (asset, ext) = result.unwrap();
             assert!(asset.starts_with("uv-"));
@@ -307,6 +307,7 @@ fn host_asset_for_non_linux_ignores_libc() {
 fn host_asset_for_unknown_combo_returns_none() {
     assert_eq!(host_asset_for("freebsd", "x86_64", LinuxLibc::Gnu), None);
     assert_eq!(host_asset_for("linux", "riscv64", LinuxLibc::Gnu), None);
+    assert_eq!(host_asset_for("macos", "x86_64", LinuxLibc::Gnu), None);
 }
 
 #[test]
@@ -392,17 +393,17 @@ fn ldd_reports_musl_is_false_with_path_unset() {
 }
 
 const HEX: &str = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
-const FILE: &str = "uv-x86_64-apple-darwin.tar.gz";
+const FILE: &str = "uv-aarch64-apple-darwin.tar.gz";
 
 #[test]
 fn url_builders_point_at_latest_and_tagged_downloads() {
     assert_eq!(
         latest_asset_url(UV_RELEASES, FILE),
-        "https://github.com/astral-sh/uv/releases/latest/download/uv-x86_64-apple-darwin.tar.gz"
+        "https://github.com/astral-sh/uv/releases/latest/download/uv-aarch64-apple-darwin.tar.gz"
     );
     assert_eq!(
         tagged_asset_url(UV_RELEASES, "0.13.7", FILE),
-        "https://github.com/astral-sh/uv/releases/download/0.13.7/uv-x86_64-apple-darwin.tar.gz"
+        "https://github.com/astral-sh/uv/releases/download/0.13.7/uv-aarch64-apple-darwin.tar.gz"
     );
 }
 
@@ -560,12 +561,12 @@ fn write_zip(path: &Path, entries: &[(&str, &[u8])]) {
 fn extract_tar_gz_unpacks_archive_into_dest() {
     let tmp = tempfile::tempdir().unwrap();
     let archive = tmp.path().join("bundle.tar.gz");
-    write_tar_gz(&archive, &[("uv-x86_64-apple-darwin/uv", b"binary")]);
+    write_tar_gz(&archive, &[("uv-aarch64-apple-darwin/uv", b"binary")]);
     let out = tmp.path().join("out");
     fs::create_dir_all(&out).unwrap();
     extract_tar_gz(&archive, &out).unwrap();
     assert_eq!(
-        fs::read(out.join("uv-x86_64-apple-darwin/uv")).unwrap(),
+        fs::read(out.join("uv-aarch64-apple-darwin/uv")).unwrap(),
         b"binary"
     );
 }
@@ -602,7 +603,7 @@ fn extract_tar_gz_keeps_the_cause_of_a_truncated_download() {
     let payload: Vec<u8> = (0..200_000u32)
         .map(|i| (i.wrapping_mul(2_654_435_761) >> 24) as u8)
         .collect();
-    write_tar_gz(&archive, &[("uv-x86_64-apple-darwin/uv", &payload)]);
+    write_tar_gz(&archive, &[("uv-aarch64-apple-darwin/uv", &payload)]);
     let bytes = fs::read(&archive).unwrap();
     fs::write(&archive, &bytes[..bytes.len() / 2]).unwrap();
     let out = tmp.path().join("out");
