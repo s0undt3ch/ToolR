@@ -91,7 +91,7 @@ jobs:
         run: echo "mise-version=$MISE_VERSION" >> "$GITHUB_OUTPUT"
 
       - name: Set up mise
-        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        uses: jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d # v5.7.1
         with:
           version: ${{ env.MISE_VERSION }}
           cache: true
@@ -256,7 +256,7 @@ jobs:
           merge-multiple: true
 
       - name: Set up mise
-        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        uses: jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d # v5.7.1
         with:
           version: ${{ env.MISE_VERSION }}
           install: false
@@ -274,7 +274,7 @@ jobs:
         env:
           # Must match the `jdx/packslip` action pin in release.yml; Renovate
           # bumps both in one PR.
-          PACKSLIP_VERSION: 1.12.2
+          PACKSLIP_VERSION: 1.13.0
           GH_TOKEN: ${{ github.token }}
         # mise verifies GitHub artifact attestations only when it finds some:
         # none found (or an API error) falls through to an unverified install,
@@ -852,7 +852,7 @@ jobs:
         run: sed -n '/^[A-Z]/p' .github/env >> "$GITHUB_ENV"
 
       - name: Install the Codecov CLI
-        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        uses: jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d # v5.7.1
         with:
           version: ${{ env.MISE_VERSION }}
           install_args: github:codecov/codecov-cli
