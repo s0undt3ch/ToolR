@@ -24,6 +24,7 @@ default-groups = ["dev", "pre-commit"]
 # Newly published (or yanked-and-republished) versions are the highest-risk
 # window for a compromised release, so we let the ecosystem vet them first.
 # Renovate's own bumps run `uv lock`, so they inherit the same 7-day gate.
+# `tools/pyproject.toml` repeats this value; keep the two equal.
 exclude-newer = "7 days"
 # Security fixes are exempt from the cooldown, but uv can't tell an advisory
 # fix apart: pin a per-package cutoff just past the fixed release's upload

@@ -32,7 +32,7 @@ runs:
   steps:
 
     - name: Set up mise
-      uses: jdx/mise-action@236a21c3b91f5db6d4e174b348674a0f0caac06d # v5.2.9
+      uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
       env:
         MISE_PYTHON_VERSION: ${{ inputs.python-version }}
       with:
@@ -58,7 +58,7 @@ runs:
     # project venv on PATH. mise seeds an empty venv, so install just the
     # `pre-commit` dependency group into it — `--only-group` skips the
     # default/dev groups and the Rust workspace build (all wheels, so it's
-    # quick). Binary hook tools (ruff, typos, rumdl, gh, jactionlint,
+    # quick). Binary hook tools (ruff, typos, rumdl, gh, arbitre,
     # shellcheck, gitleaks) come from mise, installed by the step above.
     - name: Install pre-commit Python tools into the venv
       shell: bash

@@ -3,56 +3,56 @@
 lockfile_version = 4
 
 [[tools."github:codecov/codecov-cli"]]
-version = "11.3.2"
+version = "11.4.0"
 backend = "github:codecov/codecov-cli"
-specifiers = ["11.3.2"]
+specifiers = ["11.4.0"]
 
 [tools."github:codecov/codecov-cli"."platforms.linux-arm64"]
-checksum = "sha256:a4b71cac685742e272e7cfd4a390cafc3736f57ebc3cf7ba2e24010f19c7f23f"
+checksum = "sha256:3d59a1d8b2a1bcf400990e66d3929d5dac339cf68738391b556342a39dc6e7dd"
 checksum_source = "mise-versions"
-url = "https://github.com/codecov/codecov-cli/releases/download/v11.3.2/codecovcli_linux_arm64"
-url_api = "https://api.github.com/repos/codecov/codecov-cli/releases/assets/685805974"
+url = "https://github.com/codecov/codecov-cli/releases/download/v11.4.0/codecovcli_linux_arm64"
+url_api = "https://api.github.com/repos/codecov/codecov-cli/releases/assets/922704621"
 
 [tools."github:codecov/codecov-cli"."platforms.linux-arm64-musl"]
-checksum = "sha256:a4b71cac685742e272e7cfd4a390cafc3736f57ebc3cf7ba2e24010f19c7f23f"
+checksum = "sha256:3d59a1d8b2a1bcf400990e66d3929d5dac339cf68738391b556342a39dc6e7dd"
 checksum_source = "mise-versions"
-url = "https://github.com/codecov/codecov-cli/releases/download/v11.3.2/codecovcli_linux_arm64"
-url_api = "https://api.github.com/repos/codecov/codecov-cli/releases/assets/685805974"
+url = "https://github.com/codecov/codecov-cli/releases/download/v11.4.0/codecovcli_linux_arm64"
+url_api = "https://api.github.com/repos/codecov/codecov-cli/releases/assets/922704621"
 
 [tools."github:codecov/codecov-cli"."platforms.macos-arm64"]
-checksum = "sha256:c7957a4c7a0f80eee58f53cd8ec7ec6cbdacffdbabb427bdfc2ce2a23f794164"
+checksum = "sha256:33eeb996b643598331e26157c367c243a627e5c51871653fbdb989e9fd6fbfb7"
 checksum_source = "mise-versions"
-url = "https://github.com/codecov/codecov-cli/releases/download/v11.3.2/codecovcli_macos"
-url_api = "https://api.github.com/repos/codecov/codecov-cli/releases/assets/685806008"
+url = "https://github.com/codecov/codecov-cli/releases/download/v11.4.0/codecovcli_macos"
+url_api = "https://api.github.com/repos/codecov/codecov-cli/releases/assets/922704579"
 
 [tools."github:codecov/codecov-cli"."platforms.macos-x64"]
-checksum = "sha256:c7957a4c7a0f80eee58f53cd8ec7ec6cbdacffdbabb427bdfc2ce2a23f794164"
+checksum = "sha256:33eeb996b643598331e26157c367c243a627e5c51871653fbdb989e9fd6fbfb7"
 checksum_source = "mise-versions"
-url = "https://github.com/codecov/codecov-cli/releases/download/v11.3.2/codecovcli_macos"
-url_api = "https://api.github.com/repos/codecov/codecov-cli/releases/assets/685806008"
+url = "https://github.com/codecov/codecov-cli/releases/download/v11.4.0/codecovcli_macos"
+url_api = "https://api.github.com/repos/codecov/codecov-cli/releases/assets/922704579"
 
 [tools."github:codecov/codecov-cli"."platforms.windows-x64"]
-checksum = "sha256:0ed5e32ac608d32e75d20ecfcb0b4a533a038ca3344285e715677bd91ae9a5f4"
+checksum = "sha256:4bc191fa5f923148fda2cf48f22c553c18398193c8891e10ac47be8d8aaa0efd"
 checksum_source = "mise-versions"
-url = "https://github.com/codecov/codecov-cli/releases/download/v11.3.2/codecovcli_windows.exe"
-url_api = "https://api.github.com/repos/codecov/codecov-cli/releases/assets/685806330"
+url = "https://github.com/codecov/codecov-cli/releases/download/v11.4.0/codecovcli_windows.exe"
+url_api = "https://api.github.com/repos/codecov/codecov-cli/releases/assets/922704415"
 
 [[tools."github:codecov/codecov-cli"]]
-version = "11.3.2"
+version = "11.4.0"
 backend = "github:codecov/codecov-cli"
-specifiers = ["11.3.2"]
+specifiers = ["11.4.0"]
 
 [tools."github:codecov/codecov-cli".options]
 asset_pattern = "codecovcli_linux"
 
 [tools."github:codecov/codecov-cli"."platforms.linux-x64"]
-checksum = "sha256:8e1bfb71661378530f6ea21e82b414095899e565cbb4cf555c613064be17b973"
+checksum = "sha256:d52b21992a19872bc3fb3f2561eb90957a79fe33580e8467b53a48838e5c87e1"
 checksum_source = "mise-versions"
-url = "https://github.com/codecov/codecov-cli/releases/download/v11.3.2/codecovcli_linux"
-url_api = "https://api.github.com/repos/codecov/codecov-cli/releases/assets/685805448"
+url = "https://github.com/codecov/codecov-cli/releases/download/v11.4.0/codecovcli_linux"
+url_api = "https://api.github.com/repos/codecov/codecov-cli/releases/assets/922704701"
 
 [tools."github:codecov/codecov-cli"."platforms.linux-x64-musl"]
-checksum = "sha256:8e1bfb71661378530f6ea21e82b414095899e565cbb4cf555c613064be17b973"
+checksum = "sha256:d52b21992a19872bc3fb3f2561eb90957a79fe33580e8467b53a48838e5c87e1"
 checksum_source = "mise-versions"
-url = "https://github.com/codecov/codecov-cli/releases/download/v11.3.2/codecovcli_linux"
-url_api = "https://api.github.com/repos/codecov/codecov-cli/releases/assets/685805448"
+url = "https://github.com/codecov/codecov-cli/releases/download/v11.4.0/codecovcli_linux"
+url_api = "https://api.github.com/repos/codecov/codecov-cli/releases/assets/922704701"
