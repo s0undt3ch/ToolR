@@ -90,7 +90,7 @@ jobs:
         run: echo "mise-version=$MISE_VERSION" >> "$GITHUB_OUTPUT"
 
       - name: Set up mise
-        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        uses: jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d # v5.7.1
         with:
           version: ${{ env.MISE_VERSION }}
           cache: true
@@ -602,13 +602,13 @@ jobs:
           set -euo pipefail
           echo "commit=$(git rev-parse "v${RELEASE_VERSION}^{commit}")" >> "$GITHUB_OUTPUT"
 
-      # Version must match the `github:jdx/packslip@1.12.2` pin in ci.yml.
+      # Version must match the `github:jdx/packslip@1.13.0` pin in ci.yml.
       # The action uploads with `gh release upload --clobber`, so a re-run
       # re-signs and replaces the existing packslip.sigstore.json asset.
       # install-smoke.yml and tests/distribution/mise/ look for this asset as packslip.sigstore.json.
       - name: Sign and upload the packslip
         id: packslip
-        uses: jdx/packslip@0143771ed20a611e46ce3df90b8a60655a75af0b # v1.12.2
+        uses: jdx/packslip@a7e9e3f5f813570fac1f36705974c97199b21c0e # v1.13.0
         with:
           tag: v${{ needs.prepare-release.outputs.release-version }}
           version: ${{ needs.prepare-release.outputs.release-version }}
