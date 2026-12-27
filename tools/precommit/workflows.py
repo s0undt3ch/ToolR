@@ -21,8 +21,8 @@ GATE_ACTION = "./.github/actions/pipeline-gate"
 GATE_JOB_IF = "always()"
 
 # Composite actions can't read the caller's `needs` context, so the gate
-# step must hand it over; the action scans it for failed/cancelled results
-# and sets the exit status. The gate's `needs` must list every other job
+# step must hand it over; the action fails on any result other than
+# success or skipped. The gate's `needs` must list every other job
 # for that scan to be meaningful.
 GATE_JOBS_INPUT = "${{ toJSON(needs) }}"
 
@@ -70,8 +70,8 @@ def check_gate_needs(ctx: Context, *, check: bool = False) -> None:
     """Keep pipeline gate jobs depending on every other job in their workflow.
 
     Each workflow that wants a single required status check ends with a gate
-    job that fails when any of its ``needs`` reports ``failure`` or
-    ``cancelled``. GitHub only exposes results for *direct* dependencies: a
+    job that fails when any of its ``needs`` reports anything other than
+    ``success`` or ``skipped``. GitHub only exposes results for *direct* dependencies: a
     job skipped because an upstream dependency failed reports ``skipped``,
     not ``failure``, so a gate that misses even one job can go green while
     that job burns.

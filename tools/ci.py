@@ -400,6 +400,9 @@ def generate_build_matrix(
       - `run-full-bench` — `true`/`false`: whether ci.yml's macOS + Windows
         bench jobs run (push to `main` or a `full-bench`-labelled PR). The
         Linux bench always runs; this only gates the other two.
+      - `run-macos-packaging` — `true`/`false`: whether ci.yml builds the
+        macOS binary wheel and runs the macOS distribution test. `true` in
+        release mode only, to keep ordinary PRs off scarce macOS runners.
       - `run-full-ci` — `true`/`false`: whether ci.yml's build, test, docs
         and bench jobs run. `false` only for a PR that changes nothing
         but CI-inert paths (`specs/`, agent docs, lint configs) and carries
@@ -436,11 +439,9 @@ def generate_build_matrix(
     test_pythons = _test_pythons(ctx.repo_root)
     # Windows and macOS runner-minutes cost far more than Linux, so outside release mode those two
     # OSes run one CPython: the latest on macOS, TEST_PYTHONS_WINDOWS_NARROW on Windows.
-    if workflow == Workflow.RELEASE:
-        test_pythons_narrow = test_pythons_windows = test_pythons
-    else:
-        test_pythons_narrow = test_pythons[-1:]
-        test_pythons_windows = TEST_PYTHONS_WINDOWS_NARROW
+    full_range = workflow == Workflow.RELEASE
+    test_pythons_narrow = test_pythons if full_range else test_pythons[-1:]
+    test_pythons_windows = test_pythons if full_range else TEST_PYTHONS_WINDOWS_NARROW
 
     outputs: dict[str, object] = {
         "platform-matrix": _WHEEL_PLATFORM_MATRIX,
@@ -452,6 +453,7 @@ def generate_build_matrix(
         "test-pythons-windows": test_pythons_windows,
         "run-full-bench": run_full_bench,
         "run-full-ci": run_full_ci,
+        "run-macos-packaging": full_range,
     }
 
     github_output = os.environ.get("GITHUB_OUTPUT")
@@ -490,6 +492,7 @@ def generate_build_matrix(
         wfh.write(f"- Test interpreters (Linux): `{', '.join(test_pythons)}`\n")
         wfh.write(f"- Test interpreters (macOS): `{', '.join(test_pythons_narrow)}`\n")
         wfh.write(f"- Test interpreters (Windows): `{', '.join(test_pythons_windows)}`\n\n")
+        wfh.write(f"- macOS packaging jobs: `{json.dumps(full_range)}`\n\n")
         wfh.write("### Benchmarks\n\n")
         wfh.write(
             f"- Full suite (macOS + Windows): `{json.dumps(run_full_bench)}` — {bench_reason}\n\n"
