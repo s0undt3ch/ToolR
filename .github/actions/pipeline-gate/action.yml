@@ -1,7 +1,7 @@
 name: Pipeline Gate
 description: >-
-  Evaluates a gate job's `needs` context and fails when any needed job
-  failed or was cancelled. The step must always run — pass the context via
+  Evaluates a gate job's `needs` context and fails unless every needed job
+  succeeded or was skipped. The step must always run — pass the context via
   the `jobs` input and never guard the step with an `if`. The gate job
   itself must carry `if: always()` (or it is skipped the moment an upstream
   job fails, and a skipped check can satisfy branch protection) and its
@@ -22,6 +22,7 @@ runs:
   using: composite
   steps:
     - name: Evaluate needed job results
+      id: gate
       shell: bash
       env:
         NEEDS_JSON: ${{ inputs.jobs }}
@@ -34,9 +35,10 @@ runs:
           exit 1
         fi
         echo "$NEEDS_JSON" | jq -r 'to_entries[] | "\(.key): \(.value.result)"'
-        bad=$(echo "$NEEDS_JSON" | jq '[.[] | select(.result == "failure" or .result == "cancelled")] | length')
+        # Allow-list: a job no runner picked up reports `abandoned`, neither `failure` nor `cancelled`.
+        bad=$(echo "$NEEDS_JSON" | jq '[.[] | select(.result != "success" and .result != "skipped")] | length')
         if [ "$bad" -gt 0 ]; then
-          echo "::error::$bad needed job(s) failed or were cancelled" >&2
+          echo "::error::$bad needed job(s) neither succeeded nor were skipped" >&2
           exit 1
         fi
         echo "All needed jobs succeeded (or were skipped)."

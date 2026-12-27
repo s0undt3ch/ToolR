@@ -284,6 +284,13 @@ def _run_full_ci(ctx: Context) -> tuple[bool, str]:
     return True, "PR changes paths CI builds or tests — full CI."
 
 
+def _is_main_push() -> bool:
+    return (
+        os.environ.get("GITHUB_EVENT_NAME") == "push"
+        and os.environ.get("GITHUB_REF") == "refs/heads/main"
+    )
+
+
 def _select_workflow_mode() -> tuple[Literal["ci", "release"], str]:
     """Pick `ci` vs `release` from the GitHub event context.
 
@@ -295,7 +302,8 @@ def _select_workflow_mode() -> tuple[Literal["ci", "release"], str]:
 
     1. ``push`` to ``refs/heads/main`` → ``release``. Main is always
        kept as close to a real release as possible so musl + cross-arch
-       regressions get caught before tag-time.
+       regressions get caught before tag-time. The one exception is the
+       macOS test matrix, which runs only the latest CPython.
     2. ``pull_request`` carrying the ``full-build`` label → ``release``.
        Opt-in escape hatch for PRs that need to exercise the full
        matrix (e.g. dependency bumps, build-system changes).
@@ -304,8 +312,11 @@ def _select_workflow_mode() -> tuple[Literal["ci", "release"], str]:
     event_name = os.environ.get("GITHUB_EVENT_NAME", "")
     ref = os.environ.get("GITHUB_REF", "")
 
-    if event_name == "push" and ref == "refs/heads/main":
-        return "release", "push to `main` — full matrix mirrors the release surface."
+    if _is_main_push():
+        return (
+            "release",
+            "push to `main` — release matrix, except macOS tests only the latest CPython.",
+        )
 
     if event_name == "pull_request":
         labels = _pr_labels()
@@ -392,11 +403,14 @@ def generate_build_matrix(
         range — used as-is for `test-linux`.
       - `test-pythons-narrow` — dotted-form CPython versions for
         `test-macos`: the latest CPython only, unless `workflow` resolved
-        to `release` (push to `main`, or a `full-build`-labelled PR), in
-        which case it's the full range too.
-      - `test-pythons-windows` — the same for `test-windows`, but pinned to
-        `TEST_PYTHONS_WINDOWS_NARROW` (3.14) outside release mode, so PRs
-        run without PEP 686's UTF-8 default.
+        to `release` by anything other than the auto-detected push to
+        `main`, in which case it's the full range too. In practice only a
+        `full-build`-labelled PR runs that: `release.yml` passes
+        `--workflow release` but has no unit test jobs.
+      - `test-pythons-windows` — the full range in release mode (push to
+        `main` included), otherwise pinned to
+        `TEST_PYTHONS_WINDOWS_NARROW` (3.14), so PRs run without PEP 686's
+        UTF-8 default.
       - `run-full-bench` — `true`/`false`: whether ci.yml's macOS + Windows
         bench jobs run (push to `main` or a `full-bench`-labelled PR). The
         Linux bench always runs; this only gates the other two.
@@ -417,6 +431,8 @@ def generate_build_matrix(
             of context — release.yml does this so tag-time builds are
             always the complete set.
     """
+    # macOS arm64 runners are scarce, so pushes to `main` take one test job there, not the range.
+    main_push = workflow is None and _is_main_push()
     if workflow is None:
         mode, reason = _select_workflow_mode()
         workflow = Workflow(mode)
@@ -436,11 +452,9 @@ def generate_build_matrix(
     test_pythons = _test_pythons(ctx.repo_root)
     # Windows and macOS runner-minutes cost far more than Linux, so outside release mode those two
     # OSes run one CPython: the latest on macOS, TEST_PYTHONS_WINDOWS_NARROW on Windows.
-    if workflow == Workflow.RELEASE:
-        test_pythons_narrow = test_pythons_windows = test_pythons
-    else:
-        test_pythons_narrow = test_pythons[-1:]
-        test_pythons_windows = TEST_PYTHONS_WINDOWS_NARROW
+    full_range = workflow == Workflow.RELEASE
+    test_pythons_narrow = test_pythons if full_range and not main_push else test_pythons[-1:]
+    test_pythons_windows = test_pythons if full_range else TEST_PYTHONS_WINDOWS_NARROW
 
     outputs: dict[str, object] = {
         "platform-matrix": _WHEEL_PLATFORM_MATRIX,
