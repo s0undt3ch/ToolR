@@ -10,7 +10,7 @@ authors = [
     { name = "ToolR Maintainers", email = "pedro@algarvio.me" },
 ]
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 license = { text = "Apache-2.0" }
 classifiers = [
     "Development Status :: 4 - Beta",

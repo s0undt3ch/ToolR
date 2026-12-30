@@ -183,7 +183,7 @@ def _fixture_only_namespace_path(spec: ModuleSpec, locations: list[str]) -> None
     """
     # Private importlib API: `importlib._bootstrap_external._NamespacePath`
     # (also `NamespacePath` in 3.15) takes `(name, path, path_finder)` on CPython
-    # 3.11-3.15; `test_namespace_tools_path_stays_in_the_fixture_when_sys_path_changes`
+    # 3.12-3.15; `test_namespace_tools_path_stays_in_the_fixture_when_sys_path_changes`
     # and `test_namespace_tools_supports_importlib_resources` guard it.
 
     def path_finder(fullname: str, _parent_path: object) -> ModuleSpec | None:

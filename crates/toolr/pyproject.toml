@@ -6,7 +6,7 @@ build-backend = "maturin"
 name = "toolr"
 description = "toolr command-line interface (Rust binary distribution)"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 license = { file = "LICENSE" }
 authors = [
     { name = "Pedro Algarvio", email = "pedro@algarvio.me" },
@@ -38,10 +38,10 @@ strip = true
 [tool.cibuildwheel]
 # Binary-only wheel: bindings = "bin" produces py3-none-<plat> wheels
 # (Python-version-independent), so we only need cibuildwheel to invoke
-# maturin once per platform. Pin to cp311 to avoid building 3 identical
+# maturin once per platform. Pin to cp312 to avoid building 3 identical
 # wheels per platform (one per Python version in the matrix).
 skip = "*-win32 *-musllinux_i686"
-build = "cp311-*"
+build = "cp312-*"
 
 [tool.cibuildwheel.linux]
 archs = ["x86_64", "aarch64"]

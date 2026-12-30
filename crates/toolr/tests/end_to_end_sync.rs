@@ -11,7 +11,7 @@ const PYPROJECT: &str = r#"
 [project]
 name = "toolr-tools"
 version = "0"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 dependencies = ["toolr"]
 
 [tool.toolr]

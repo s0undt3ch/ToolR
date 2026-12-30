@@ -11,7 +11,7 @@ A minimal file:
 [project]
 name = "tools"
 version = "0.0.0"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 dependencies = [
     "toolr",
 ]

@@ -463,7 +463,7 @@ fn runs_in_a_real_synced_venv() {
     let tmp = TempDir::new().unwrap();
     write_tools(
         tmp.path(),
-        "[project]\nname=\"toolr-tools\"\nversion=\"0\"\nrequires-python=\">=3.11\"\ndependencies=[\"toolr\"]\n\n[tool.toolr]\nvenv-location = \"in-tree\"\n",
+        "[project]\nname=\"toolr-tools\"\nversion=\"0\"\nrequires-python=\">=3.12\"\ndependencies=[\"toolr\"]\n\n[tool.toolr]\nvenv-location = \"in-tree\"\n",
     );
     // Default path auto-syncs, then runs `python` from the venv.
     let output = common::toolr()

@@ -35,7 +35,7 @@ CONFIG_TOML_FILES = {
 }
 
 # Workflow steps that hard-code the abi3 wheel's cp-tag to find the downloaded artefact, either as
-# `echo "cp-tag=cp311"` or as a `cptag="cp311"` shell variable.
+# `echo "cp-tag=cp312"` or as a `cptag="cp312"` shell variable.
 CP_TAG_WORKFLOWS = [
     ".github/workflows/ci.yml",
     ".github/workflows/_bench.yml",

@@ -18,6 +18,7 @@ repos:
         args: [--fix=lf]
       - id: end-of-file-fixer     # Makes sure files end in a newline and only a newline.
       - id: check-ast             # Simply check whether files parse as valid python.
+        language_version: ">=3.12"  # A cached env on an older Python rejects syntax the floor allows.
 
   - repo: https://github.com/s0undt3ch/pre-commit-hooks
     rev: v1.9.0

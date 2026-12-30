@@ -110,7 +110,7 @@ first command edit.
 
 ## Requirements
 
-- **Python 3.11 or later** at execute time. The toolr binary itself
+- **Python 3.12 or later** at execute time. The toolr binary itself
   is standalone, but every user command runs inside a Python
   subprocess.
 - **[uv](https://docs.astral.sh/uv/)** 0.4.0 or later to materialise
@@ -217,7 +217,7 @@ tools venv:
 ```toml title="tools/pyproject.toml"
 [project]
 name = "my-project-tools"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 dependencies = [
     "toolr-py",
 ]

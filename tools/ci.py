@@ -98,23 +98,23 @@ def _test_pythons(repo_root: Path) -> list[str]:
 
 
 # CPython ABI tags cibuildwheel builds for the toolr-py (pyo3) wheel.
-# abi3 stable-ABI → a single cp311 wheel covers all CPython >=3.11;
-# build once, test everywhere. The pyo3 `abi3-py311` feature (root
-# Cargo.toml) makes maturin tag the wheel `cp311-abi3-<platform>`, which
-# pip installs on any CPython >=3.11. Building cp312/cp313/cp314 would
-# only re-emit the identical abi3 wheel, so we build cp311 alone while
+# abi3 stable-ABI → a single cp312 wheel covers all CPython >=3.12;
+# build once, test everywhere. The pyo3 `abi3-py312` feature (root
+# Cargo.toml) makes maturin tag the wheel `cp312-abi3-<platform>`, which
+# pip installs on any CPython >=3.12. Building cp313/cp314/cp315 would
+# only re-emit the identical abi3 wheel, so we build cp312 alone while
 # `_test_pythons` still covers the full interpreter range.
-ABI3_WHEEL_PYTHONS = ["cp311"]
+ABI3_WHEEL_PYTHONS = ["cp312"]
 
 
 # Not the latest: 3.15 defaults to UTF-8 mode (PEP 686), which hides cp1252 bugs
-# (an `open()` without `encoding=`) that hit every Windows user on 3.11-3.14.
+# (an `open()` without `encoding=`) that hit every Windows user on 3.12-3.14.
 TEST_PYTHONS_WINDOWS_NARROW = ["3.14"]
 
 # The toolr binary wheel uses `bindings = "bin"` → produces a single
 # py3-none-<plat> wheel per platform. One cibuildwheel invocation
 # suffices regardless of CPython matrix.
-BINARY_WHEEL_PYTHONS = ["cp311"]
+BINARY_WHEEL_PYTHONS = ["cp312"]
 
 # Per-triple metadata for the standalone toolr binary archives that
 # `_build-binary-archive.yml` builds. release.yml + pushes to main ship
@@ -384,8 +384,8 @@ def generate_build_matrix(
         (used by _build-binary-archive.yml's matrix).
       - `pythons-binary` — CPython ABI tags for the toolr binary wheel.
       - `pythons-py` — CPython ABI tag(s) for the toolr-py (pyo3) wheel.
-        A single `cp311` abi3 build: the stable-ABI wheel installs on
-        every CPython >=3.11, so we build it once.
+        A single `cp312` abi3 build: the stable-ABI wheel installs on
+        every CPython >=3.12, so we build it once.
       - `test-pythons` — dotted-form CPython versions for the test matrix
         in `_test.yml` (the full supported range; every interpreter is
         tested against the single shared abi3 wheel). Always the full
@@ -487,7 +487,7 @@ def generate_build_matrix(
         wfh.write(f"- Binary wheel: `{', '.join(BINARY_WHEEL_PYTHONS)}`\n")
         wfh.write(
             f"- toolr-py wheel: `{', '.join(ABI3_WHEEL_PYTHONS)}` "
-            "(abi3 stable-ABI — one wheel covers all CPython >=3.11)\n"
+            "(abi3 stable-ABI — one wheel covers all CPython >=3.12)\n"
         )
         wfh.write(f"- Test interpreters (Linux): `{', '.join(test_pythons)}`\n")
         wfh.write(f"- Test interpreters (macOS): `{', '.join(test_pythons_narrow)}`\n")

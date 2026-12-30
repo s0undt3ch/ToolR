@@ -17,7 +17,7 @@ fn render_pyproject_substitutes_placeholders() {
 #[test]
 fn render_all_with_example_returns_three_files() {
     let opts = ScaffoldOptions {
-        requires_python: ">=3.11".into(),
+        requires_python: ">=3.12".into(),
         venv_location: VenvLocation::Cache,
         include_example: true,
     };
@@ -29,7 +29,7 @@ fn render_all_with_example_returns_three_files() {
 #[test]
 fn render_all_without_example_returns_two_files() {
     let opts = ScaffoldOptions {
-        requires_python: ">=3.11".into(),
+        requires_python: ">=3.12".into(),
         venv_location: VenvLocation::Cache,
         include_example: false,
     };

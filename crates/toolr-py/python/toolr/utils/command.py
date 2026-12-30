@@ -15,9 +15,6 @@ from collections.abc import Sequence
 from typing import IO
 from typing import TYPE_CHECKING
 from typing import Any
-from typing import Generic
-from typing import TypeAlias
-from typing import TypeVar
 from typing import cast
 
 from msgspec import Struct
@@ -27,12 +24,10 @@ from ._rust_utils import CommandTimeoutError  # noqa: F401
 from ._rust_utils import CommandTimeoutNoOutputError  # noqa: F401
 from ._rust_utils import run_command_impl
 
-# Define our type variables
-T = TypeVar("T", str, bytes)
-ENVIRON: TypeAlias = dict[str, str] | None
+type ENVIRON = dict[str, str] | None
 
 
-class CommandResult(Struct, Generic[T], frozen=True):
+class CommandResult[T: (str, bytes)](Struct, frozen=True):
     """
     The result of a command execution.
     """

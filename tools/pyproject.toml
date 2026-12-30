@@ -2,7 +2,7 @@
 name = "toolr-tools"
 version = "0.0.0"
 description = "Toolr dogfooding tools venv (in-repo only; not published)"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 dependencies = [
     # The `>=` floor is what lets Renovate bump the `uv.lock` pin: a bare
     # `"toolr-py"` has no range to anchor against, so Renovate's pep621

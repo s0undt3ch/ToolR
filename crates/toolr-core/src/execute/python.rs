@@ -6,9 +6,8 @@ use std::path::Path;
 use std::process::Command;
 
 /// Oldest Python 3 minor toolr supports. Keep in step with `requires-python`
-/// in `crates/toolr-py/pyproject.toml` (enforced by `tests/python_floor_lockstep.rs`);
-/// the runner also spawns with `-P` (3.11+).
-pub const MIN_PYTHON_MINOR: u32 = 11;
+/// in `crates/toolr-py/pyproject.toml` (enforced by `tests/python_floor_lockstep.rs`).
+pub const MIN_PYTHON_MINOR: u32 = 12;
 
 /// The Python 3 minor `<exe> --version` reports, or `None` if it doesn't run
 /// or isn't Python 3.

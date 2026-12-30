@@ -235,7 +235,7 @@ fn init_project(root_flags: &[&str], init_flags: &[&str]) -> (VenvFixture, TempD
             "--venv-location",
             "in-tree",
             "--python",
-            ">=3.11",
+            ">=3.12",
         ])
         .args(init_flags)
         .output()

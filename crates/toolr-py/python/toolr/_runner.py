@@ -33,7 +33,6 @@ from types import UnionType
 from typing import TYPE_CHECKING
 from typing import Annotated
 from typing import Any
-from typing import TypeVar
 from typing import Union
 from typing import cast
 from typing import get_args
@@ -211,10 +210,7 @@ def load_spec(path: str | os.PathLike[str]) -> RunnerSpec:
     return _decode_spec(data, RunnerSpec, spec_path)
 
 
-_SpecT = TypeVar("_SpecT", bound=msgspec.Struct)
-
-
-def _decode_spec(data: bytes, type_: type[_SpecT], spec_path: Path) -> _SpecT:
+def _decode_spec[SpecT: msgspec.Struct](data: bytes, type_: type[SpecT], spec_path: Path) -> SpecT:
     try:
         return msgspec.json.decode(data, type=type_)
     except msgspec.ValidationError as exc:

@@ -60,7 +60,7 @@ def _toolr_pyproject(version_pin: str | None) -> str:
         "[project]\n"
         'name = "tools"\n'
         'version = "0.0.0"\n'
-        'requires-python = ">=3.11"\n'
+        'requires-python = ">=3.12"\n'
         f"dependencies = [{dep}]\n"
     )
 

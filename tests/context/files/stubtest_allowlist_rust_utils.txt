@@ -5,5 +5,5 @@ toolr\.utils\._rust_utils\.VersionChanged
 # The extension module defines no `__all__`.
 toolr\.utils\._rust_utils\.__all__
 # The class-level @final / @disjoint_base demands only (members are separate stubtest names, so still
-# checked); the markers need typing_extensions on 3.11.
+# checked); `disjoint_base` needs typing_extensions before 3.15.
 toolr\.utils\._rust_utils\.DocstringParser
