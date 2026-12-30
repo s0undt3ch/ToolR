@@ -6,6 +6,62 @@ This project uses [*git-cliff*](https://git-cliff.org/) to automatically generat
 from [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/), and this project adheres
 to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.38.0 - 2026-12-30
+
+### Notes
+
+**Breaking:** Intel macOS (`x86_64-apple-darwin`) is no longer supported. Releases ship no Intel macOS binary or wheel, `install.sh` and the `s0undt3ch/ToolR` GitHub Action stop with an error on Intel Macs, and toolr no longer downloads uv for them. Apple silicon is unaffected.
+
+Options without `arg(metavar=...)` now show the upper-cased parameter name as their placeholder in `--help` and error messages, as argparse does: `--other-opt <OTHER_OPT>` instead of `<other-opt>`. Positional placeholders are unchanged.
+
+The `Email` argument type is stricter: it now rejects addresses whose domain has characters outside RFC 1034 (such as `_` or `+`), and bracketed literals that are not IP addresses.
+
+Building toolr from an sdist now needs Rust 1.100.1 or newer.
+
+### <!-- 0 -->🚀 Features
+
+- *(cli)* Upper-case the default placeholder of value options ([`0931b1b`](https://github.com/s0undt3ch/ToolR/commit/0931b1b95771d10871826d576818900e6dad973b))
+- [**breaking**] Drop Intel macOS support ([`2a26731`](https://github.com/s0undt3ch/ToolR/commit/2a267317ca7714c0a1095cbc994c3efe819a278e))
+
+### <!-- 1 -->🐛 Bug Fixes
+
+- *(argparse)* Match argparse placeholders for scanned options ([`a9bfc98`](https://github.com/s0undt3ch/ToolR/commit/a9bfc98a837a232ac1806a0086892bbc3f5a69e1))
+- *(deps)* Update ruff crates to 0.17.8 ([`9c195f5`](https://github.com/s0undt3ch/ToolR/commit/9c195f52a1d910f0887c591610f753a225067c20))
+- *(deps)* Update rust crate email_address to 0.3 ([`685ad74`](https://github.com/s0undt3ch/ToolR/commit/685ad742eb9ef4abffe4c2d82c631999a0e420f8))
+- *(deps)* Update rust crate walkdir to v3 ([`622a74d`](https://github.com/s0undt3ch/ToolR/commit/622a74d111e72362cda0c7b2bb37edffe440f936))
+- *(deps)* Update rust crate serde-saphyr to v3 ([`d165729`](https://github.com/s0undt3ch/ToolR/commit/d165729b8c7d13873ed112301f174618db546a4c))
+- *(deps)* Update rust crate syn to v3 ([`4cbb181`](https://github.com/s0undt3ch/ToolR/commit/4cbb181a620c618eab5bebecec52c2ec2e0378cc))
+- *(tools)* Apply the 7-day dependency cooldown to the tools venv ([`e0dc3a2`](https://github.com/s0undt3ch/ToolR/commit/e0dc3a28bdfc6652f777ea57fa52b85bf65aeb89))
+- *(install)* Pick the Apple silicon build under Rosetta ([`98242ac`](https://github.com/s0undt3ch/ToolR/commit/98242acf7d7c8b5a2778f7a657dd2e0782207fbe))
+
+### <!-- 2 -->🚜 Refactor
+
+- *(py)* Stop the group-merge loop variable shadowing msgspec's field ([`665c20f`](https://github.com/s0undt3ch/ToolR/commit/665c20fa58aee30c06bd046fb95d753a0f10a675))
+- *(install)* Share the dry-run helper and link the action's arch check ([`e236e93`](https://github.com/s0undt3ch/ToolR/commit/e236e93a5e6198b73d9215d538571dd32d885f0f))
+
+### <!-- 3 -->📚 Documentation
+
+- Space list items consistently for rumdl MD076 ([`4d7b509`](https://github.com/s0undt3ch/ToolR/commit/4d7b5090b23928c12f6b7b73fa97e48d76849c07))
+- Explain the typos --config flag and tie the two uv cooldowns together ([`570cad5`](https://github.com/s0undt3ch/ToolR/commit/570cad504b8dc929ca2b34d5e590bc8a2c1e0e94))
+
+### <!-- 6 -->🧪 Testing
+
+- *(distribution)* Ignore mise's built-in skill in the packslip check ([`fdfe3a7`](https://github.com/s0undt3ch/ToolR/commit/fdfe3a77cc9417dd5f04700c067b1632ac604fc0))
+- Assert the ExitCode that tests used to discard ([`26eb7ec`](https://github.com/s0undt3ch/ToolR/commit/26eb7ecef5f525979e20b480f0c7ce77ba5986b8))
+- Pin the Email boundary that email_address 0.3 tightened ([`3ab3a2f`](https://github.com/s0undt3ch/ToolR/commit/3ab3a2ff77449cef06d46fe8b6346862efe2c803))
+- *(install)* Cover Intel hosts where sysctl lacks the arm64 key ([`8fcbc84`](https://github.com/s0undt3ch/ToolR/commit/8fcbc84f66804588430a8d2708b28c983523acd6))
+
+### <!-- 7 -->⚙️ Miscellaneous Tasks
+
+- Extract the Windows toolr archive with pwsh, not unzip ([`722dda2`](https://github.com/s0undt3ch/ToolR/commit/722dda2c3b465a4bda3ce71aa0c788503a3418bd))
+- Feed install.sh output to grep with a here-string ([`95dedc9`](https://github.com/s0undt3ch/ToolR/commit/95dedc938f355b9f879b1c30b9a9cfe12ae9e096))
+- Skip fish in the Intel macOS mise smoke job ([`e7e003e`](https://github.com/s0undt3ch/ToolR/commit/e7e003ec427c744a01c2d6f44dec8c7f8f3a919b))
+- Bump s0undt3ch/pre-commit-hooks to v1.9.0 ([`152e916`](https://github.com/s0undt3ch/ToolR/commit/152e916902d6c499df254f528f7385757c5b258f))
+- Lint workflows with arbitre instead of jactionlint ([`afb0317`](https://github.com/s0undt3ch/ToolR/commit/afb0317fd03f87ffdcf20dd5bb5dc7d0a616b9f7))
+- Remove the Intel macOS linker flags ([`49bc2ea`](https://github.com/s0undt3ch/ToolR/commit/49bc2ea86292b585131d000e35e2516e6223e138))
+- Fail the gate on abandoned jobs and narrow macOS tests on main ([`8fbb26a`](https://github.com/s0undt3ch/ToolR/commit/8fbb26a3d68b6e67db49a1db7d64e39d1907f871))
+- Skip macOS packaging jobs on ordinary PRs ([`53d71b5`](https://github.com/s0undt3ch/ToolR/commit/53d71b5d9ffee70553fcd69d3d73ec9f124d0308))
+- Restore the full macOS test range on main ([`80b6e18`](https://github.com/s0undt3ch/ToolR/commit/80b6e18d012ab8b479514089a5ac463c289625ba))
 ## 0.37.1 - 2026-12-01
 
 ### Notes

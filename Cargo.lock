@@ -2599,7 +2599,7 @@ checksum = "009dbb7700f11c55ef83aebbe4c0e9cf1f1ac0844bd8d6f00dc38f302026e13a"
 
 [[package]]
 name = "toolr"
-version = "0.37.1"
+version = "0.38.0"
 dependencies = [
  "anyhow",
  "assert_cmd",
@@ -2624,7 +2624,7 @@ dependencies = [
 
 [[package]]
 name = "toolr-core"
-version = "0.37.1"
+version = "0.38.0"
 dependencies = [
  "anyhow",
  "assert_cmd",
@@ -2658,7 +2658,7 @@ dependencies = [
 
 [[package]]
 name = "toolr-py"
-version = "0.37.1"
+version = "0.38.0"
 dependencies = [
  "pyo3",
  "toolr-core",
@@ -3115,7 +3115,7 @@ checksum = "3ad82d2a33cdc9674dc7465672f271e096168fcdbe0f799d9e6db8c5892679dc"
 
 [[package]]
 name = "xtask"
-version = "0.37.1"
+version = "0.38.0"
 dependencies = [
  "anyhow",
  "assert_cmd",
