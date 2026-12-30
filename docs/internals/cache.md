@@ -45,7 +45,7 @@ Written when toolr creates a venv; updated on every invocation.
   "schema_version": 2,
   "repo_path": "/Users/you/code/my-repo",
   "toolr_version": "0.11.0",
-  "python_version": "3.11.11",
+  "python_version": "3.12.11",
   "created_at": "2026-04-02T14:23:11Z",
   "last_used_at": "2026-05-12T09:18:42Z"
 }

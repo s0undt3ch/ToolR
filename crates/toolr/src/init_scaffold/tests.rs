@@ -4,7 +4,7 @@ use tempfile::TempDir;
 
 fn opts() -> ScaffoldOptions {
     ScaffoldOptions {
-        requires_python: ">=3.11".into(),
+        requires_python: ">=3.12".into(),
         venv_location: VenvLocation::Cache,
         include_example: true,
     }

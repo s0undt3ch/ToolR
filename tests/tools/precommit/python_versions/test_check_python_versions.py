@@ -42,8 +42,8 @@ def make_python_versions_tree(tmp_path: Path) -> Callable[[], Path]:
 @pytest.mark.parametrize(
     ("path", "old", "new", "expected_fragment"),
     [
-        # Regex, not the literal pin: the 3.11 patch moves with every mise bump.
-        ("mise.toml", r'"3\.11\.\d+"', "", "mise.toml [tools] python"),
+        # Regex, not the literal pin: the 3.12 patch moves with every mise bump.
+        ("mise.toml", r'"3\.12\.\d+"', "", "mise.toml [tools] python"),
         (
             "crates/toolr-py/pyproject.toml",
             re.escape('"Programming Language :: Python :: 3.15",'),
@@ -52,14 +52,14 @@ def make_python_versions_tree(tmp_path: Path) -> Callable[[], Path]:
         ),
         (
             "Cargo.toml",
-            re.escape('"abi3-py311"'),
-            '"abi3-py312"',
+            re.escape('"abi3-py312"'),
+            '"abi3-py313"',
             "Cargo.toml workspace.dependencies.pyo3.features",
         ),
         (
             ".github/workflows/_test.yml",
-            re.escape('cptag="cp311"'),
-            'cptag="cp312"',
+            re.escape('cptag="cp312"'),
+            'cptag="cp313"',
             ".github/workflows/_test.yml cp-tag",
         ),
     ],
@@ -132,7 +132,7 @@ def test_check_python_versions_reads_ctx_repo_root(
     root = make_python_versions_tree()
     mise = root / "mise.toml"
     mise.write_text(
-        re.sub(r'"3\.11\.\d+"', "", mise.read_text(encoding="utf-8"), count=1), encoding="utf-8"
+        re.sub(r'"3\.12\.\d+"', "", mise.read_text(encoding="utf-8"), count=1), encoding="utf-8"
     )
 
     with pytest.raises(SystemExit) as excinfo:

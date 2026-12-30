@@ -47,7 +47,7 @@ fn remove_errors_when_package_not_declared() {
         r#"[project]
 name = "tools"
 version = "0.0.0"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 dependencies = [
     "requests",
 ]

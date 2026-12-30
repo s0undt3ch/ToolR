@@ -50,7 +50,7 @@ def _wheel_tags(wheel: Path) -> frozenset[Tag]:
 
     PEP 427 wheel filenames are `<name>-<version>(-<build>)?-<py>-<abi>-<plat>.whl`.
     `packaging.tags.parse_tag` expands compressed tag triples
-    (e.g. `cp311.cp312-abi3-manylinux_2_28_x86_64`) into a frozenset of
+    (e.g. `cp312.cp313-abi3-manylinux_2_28_x86_64`) into a frozenset of
     concrete `Tag` instances.
     """
     stem = wheel.stem  # strip `.whl`

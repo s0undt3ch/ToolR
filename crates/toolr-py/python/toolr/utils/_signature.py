@@ -7,7 +7,6 @@ from __future__ import annotations
 import inspect
 from collections.abc import Callable
 from typing import Any
-from typing import TypeAlias
 from typing import TypeVar
 
 from msgspec import Struct
@@ -92,12 +91,12 @@ class ArgumentAnnotation(Struct, frozen=True):
 # Order-preserving string collection: ``list`` and ``tuple``. Used
 # for kwargs where declaration order is semantically meaningful (e.g.
 # ``aliases``, whose first short entry becomes clap's ``Arg::short``).
-_StrSequence: TypeAlias = list[str] | tuple[str, ...]
+type _StrSequence = list[str] | tuple[str, ...]
 
 # Order-insensitive string collection: ``list`` / ``tuple`` /
 # ``set`` / ``frozenset``. Used for kwargs whose values are
 # semantically set-like (``conflicts_with``, ``requires``).
-_StrCollection: TypeAlias = list[str] | tuple[str, ...] | set[str] | frozenset[str]
+type _StrCollection = list[str] | tuple[str, ...] | set[str] | frozenset[str]
 
 
 def _validate_str_elements(name: str, items: list[str]) -> None:

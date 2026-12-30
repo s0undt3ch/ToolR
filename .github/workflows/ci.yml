@@ -647,11 +647,11 @@ jobs:
       - name: Compute docs Python cp-tag
         id: cp-tag
         shell: bash
-        # abi3: the toolr-py wheel is a single cp311-abi3 build that
-        # installs on every CPython >=3.11, so the artifact is always
-        # tagged cp311 — independent of the venv's active Python.
+        # abi3: the toolr-py wheel is a single cp312-abi3 build that
+        # installs on every CPython >=3.12, so the artifact is always
+        # tagged cp312 — independent of the venv's active Python.
         run: |
-          echo "cp-tag=cp311" >> "$GITHUB_OUTPUT"
+          echo "cp-tag=cp312" >> "$GITHUB_OUTPUT"
 
       - name: Download toolr-py wheel
         # `toolr pre-commit regen-doc-snippets` runs `toolr project manifest rebuild`,

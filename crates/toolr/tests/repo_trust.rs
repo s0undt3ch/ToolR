@@ -218,7 +218,7 @@ fn project_init_records_trust_and_its_sync_passes_the_gate() {
     );
     env.toolr(dir.path())
         .env("PATH", format!("{}:/usr/bin:/bin", bin.path().display()))
-        .args(["project", "init", "--python", ">=3.11"])
+        .args(["project", "init", "--python", ">=3.12"])
         .assert()
         .stderr(contains(REFUSAL).not());
     let calls = fs::read_to_string(&uv_log).unwrap_or_default();

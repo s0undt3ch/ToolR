@@ -7,8 +7,8 @@ name = "toolr-py"
 description = "Python bindings for the toolr framework (import as `toolr`)"
 readme = "README.md"
 # Adding or dropping a CPython? `toolr pre-commit check-python-versions` and python_floor_lockstep.rs enforce the
-# version lists; neither reads prose, so grep for 3.11/cp311 too.
-requires-python = ">=3.11,<3.16"
+# version lists; neither reads prose, so grep for 3.12/cp312 too.
+requires-python = ">=3.12,<3.16"
 license = { file = "LICENSE" }
 authors = [
     { name = "Pedro Algarvio", email = "pedro@algarvio.me" },
@@ -16,7 +16,6 @@ authors = [
 classifiers = [
     "Development Status :: 4 - Beta",
     "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
@@ -67,14 +66,14 @@ exclude = ["**/__pycache__/**", "**/*.pyc"]
 # Only include skip patterns that match enabled builds
 # Removed: pp* (no PyPy builds enabled), *-i686 (no 32-bit builds), *-s390x (no s390x builds)
 skip = "*-win32 *-musllinux_i686"
-# Single abi3 (stable-ABI) build per platform. The pyo3 `abi3-py311`
+# Single abi3 (stable-ABI) build per platform. The pyo3 `abi3-py312`
 # feature (root Cargo.toml [workspace.dependencies] pyo3) makes the
 # extension link against the limited API, so maturin tags the wheel
-# `cp311-abi3-<platform>`. That one wheel installs on every CPython
-# >=3.11 (matching `requires-python` above) — build once, run everywhere.
-# We therefore only drive a single cp311 cibuildwheel build; cp312/cp313/
-# cp314 would each re-emit the identical abi3 wheel for no benefit.
-build = "cp311-*"
+# `cp312-abi3-<platform>`. That one wheel installs on every CPython
+# >=3.12 (matching `requires-python` above) — build once, run everywhere.
+# We therefore only drive a single cp312 cibuildwheel build; cp313/cp314/
+# cp315 would each re-emit the identical abi3 wheel for no benefit.
+build = "cp312-*"
 
 [tool.cibuildwheel.linux]
 archs = ["x86_64", "aarch64"]

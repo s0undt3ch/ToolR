@@ -53,7 +53,7 @@ impl VenvFixture {
         fs::write(
             tools_dir.join("pyproject.toml"),
             format!(
-                "[project]\nname = \"tools\"\nversion = \"0.0.0\"\nrequires-python = \">=3.11\"\ndependencies = [\n{dep_lines}\n]\n\n[tool.toolr]\nvenv-location = \"in-tree\"\npython-version = \"3.13\"\n"
+                "[project]\nname = \"tools\"\nversion = \"0.0.0\"\nrequires-python = \">=3.12\"\ndependencies = [\n{dep_lines}\n]\n\n[tool.toolr]\nvenv-location = \"in-tree\"\npython-version = \"3.13\"\n"
             ),
         )
         .unwrap();
