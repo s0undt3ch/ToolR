@@ -47,8 +47,12 @@ python.uv_venv_auto = true
 # `lockfile = true` makes `mise install` write/refresh `mise.lock`
 # with per-platform checksums and pre-resolved URLs. Refresh via
 # `mise upgrade && mise lock`; bare `mise lock` targets the platforms
-# in `lockfile_platforms` below, so no `--platform` argument is needed
-# when re-locking. Commit `mise.lock` alongside this file.
+# already in `mise.lock`, so no `--platform` argument is needed when
+# re-locking. Commit `mise.lock` alongside this file.
+#
+# Do not delete `mise.lock` to regenerate it: a fresh one gets macOS
+# x64 back, and `mise lock` aborts because toolr has no Intel macOS
+# binary since 0.38.0.
 #
 # CI enforcement is automatic: `jdx/mise-action` detects the
 # committed `mise.lock` and appends `--locked` to `mise install`,
@@ -62,16 +66,6 @@ python.uv_venv_auto = true
 # this project would force every contributor's personal
 # `~/.config/mise/config.toml` tools into our lockfile too.
 lockfile = true
-# No macOS x64: toolr ships no Intel macOS binary since 0.38.0, and
-# `mise lock` aborts when a locked platform has no asset.
-lockfile_platforms = [
-  "linux-arm64",
-  "linux-arm64-musl",
-  "linux-x64",
-  "linux-x64-musl",
-  "macos-arm64",
-  "windows-x64",
-]
 
 # --------------------------------------------------------------------
 # `mise run test` is the single entry-point a contributor (or CI)
