@@ -37,7 +37,7 @@ hyperfine = "2.0.0"
 # hooks backed by `toolr pre-commit <command>` in `tools/precommit/`).
 # CI jobs install it via the in-repo Setup ToolR action instead, which
 # also verifies the SLSA attestation.
-"aqua:s0undt3ch/ToolR" = "0.37.1"
+"aqua:s0undt3ch/ToolR" = "0.38.0"
 
 [env]
 _.python.venv = { path = ".venv", create = true, uv_create_args = ['--seed'] }
@@ -46,11 +46,13 @@ _.python.venv = { path = ".venv", create = true, uv_create_args = ['--seed'] }
 python.uv_venv_auto = true
 # `lockfile = true` makes `mise install` write/refresh `mise.lock`
 # with per-platform checksums and pre-resolved URLs. Refresh via
-# `mise upgrade && mise lock`; bare `mise lock` already targets the
-# seven "common platforms" mise considers default (linux/macos
-# x64+arm64, plus linux musl and windows x64). CI runs on all of them
-# but macOS x64, so no `--platform` argument is needed when re-locking.
-# Commit `mise.lock` alongside this file.
+# `mise upgrade && mise lock`; bare `mise lock` targets the platforms
+# already in `mise.lock`, so no `--platform` argument is needed when
+# re-locking. Commit `mise.lock` alongside this file.
+#
+# Do not delete `mise.lock` to regenerate it: a fresh one gets macOS
+# x64 back, and `mise lock` aborts because toolr has no Intel macOS
+# binary since 0.38.0.
 #
 # CI enforcement is automatic: `jdx/mise-action` detects the
 # committed `mise.lock` and appends `--locked` to `mise install`,

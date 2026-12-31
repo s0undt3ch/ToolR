@@ -25,12 +25,6 @@ checksum_source = "mise-versions"
 url = "https://github.com/codecov/codecov-cli/releases/download/v11.4.0/codecovcli_macos"
 url_api = "https://api.github.com/repos/codecov/codecov-cli/releases/assets/922704579"
 
-[tools."github:codecov/codecov-cli"."platforms.macos-x64"]
-checksum = "sha256:33eeb996b643598331e26157c367c243a627e5c51871653fbdb989e9fd6fbfb7"
-checksum_source = "mise-versions"
-url = "https://github.com/codecov/codecov-cli/releases/download/v11.4.0/codecovcli_macos"
-url_api = "https://api.github.com/repos/codecov/codecov-cli/releases/assets/922704579"
-
 [tools."github:codecov/codecov-cli"."platforms.windows-x64"]
 checksum = "sha256:4bc191fa5f923148fda2cf48f22c553c18398193c8891e10ac47be8d8aaa0efd"
 checksum_source = "mise-versions"
