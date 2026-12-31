@@ -3,50 +3,44 @@
 lockfile_version = 4
 
 [[tools."aqua:s0undt3ch/ToolR"]]
-version = "0.37.1"
+version = "0.38.0"
 backend = "aqua:s0undt3ch/ToolR"
-specifiers = ["0.37.1"]
+specifiers = ["0.38.0"]
 
 [tools."aqua:s0undt3ch/ToolR"."platforms.linux-arm64"]
-checksum = "sha256:ef99f7031a111eabf3245545038c1751241d4c98069192f61d6752e98e335d5d"
-url = "https://github.com/s0undt3ch/ToolR/releases/download/v0.37.1/toolr-0.37.1-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/s0undt3ch/ToolR/releases/assets/820908730"
+checksum = "sha256:d84edab74d5a5329f0b277770f645706ad9ae98e1b7a1c76615522bfaf9896ea"
+url = "https://github.com/s0undt3ch/ToolR/releases/download/v0.38.0/toolr-0.38.0-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/s0undt3ch/ToolR/releases/assets/972684133"
 provenance = "github-attestations"
 
 [tools."aqua:s0undt3ch/ToolR"."platforms.linux-arm64-musl"]
-checksum = "sha256:ef99f7031a111eabf3245545038c1751241d4c98069192f61d6752e98e335d5d"
-url = "https://github.com/s0undt3ch/ToolR/releases/download/v0.37.1/toolr-0.37.1-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/s0undt3ch/ToolR/releases/assets/820908730"
+checksum = "sha256:d84edab74d5a5329f0b277770f645706ad9ae98e1b7a1c76615522bfaf9896ea"
+url = "https://github.com/s0undt3ch/ToolR/releases/download/v0.38.0/toolr-0.38.0-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/s0undt3ch/ToolR/releases/assets/972684133"
 provenance = "github-attestations"
 
 [tools."aqua:s0undt3ch/ToolR"."platforms.linux-x64"]
-checksum = "sha256:59c660449d2526e8e5db4042e4f0add73a8ca74803b2221ea71fdb889341c2ff"
-url = "https://github.com/s0undt3ch/ToolR/releases/download/v0.37.1/toolr-0.37.1-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/s0undt3ch/ToolR/releases/assets/820908767"
+checksum = "sha256:1f400faf0e08c2186968aa1481d4b063ba58f8caf71d94884dd2dfd6bac19a8b"
+url = "https://github.com/s0undt3ch/ToolR/releases/download/v0.38.0/toolr-0.38.0-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/s0undt3ch/ToolR/releases/assets/972684266"
 provenance = "github-attestations"
 
 [tools."aqua:s0undt3ch/ToolR"."platforms.linux-x64-musl"]
-checksum = "sha256:59c660449d2526e8e5db4042e4f0add73a8ca74803b2221ea71fdb889341c2ff"
-url = "https://github.com/s0undt3ch/ToolR/releases/download/v0.37.1/toolr-0.37.1-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/s0undt3ch/ToolR/releases/assets/820908767"
+checksum = "sha256:1f400faf0e08c2186968aa1481d4b063ba58f8caf71d94884dd2dfd6bac19a8b"
+url = "https://github.com/s0undt3ch/ToolR/releases/download/v0.38.0/toolr-0.38.0-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/s0undt3ch/ToolR/releases/assets/972684266"
 provenance = "github-attestations"
 
 [tools."aqua:s0undt3ch/ToolR"."platforms.macos-arm64"]
-checksum = "sha256:d354fcbe4f671266bf49e8abfccffc3d11918e67cbbe56dbdcf480158bb486fc"
-url = "https://github.com/s0undt3ch/ToolR/releases/download/v0.37.1/toolr-0.37.1-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/s0undt3ch/ToolR/releases/assets/820908706"
-provenance = "github-attestations"
-
-[tools."aqua:s0undt3ch/ToolR"."platforms.macos-x64"]
-checksum = "sha256:977282c56c7da0f51d01258cfea67fbbfc3917969d97bdb46625f34b2125963d"
-url = "https://github.com/s0undt3ch/ToolR/releases/download/v0.37.1/toolr-0.37.1-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/s0undt3ch/ToolR/releases/assets/820908742"
+checksum = "sha256:cb1dd1cb3e1fb6889533b5e82e956c9dbd9a01f0ce88a539f525dce6bfeaa299"
+url = "https://github.com/s0undt3ch/ToolR/releases/download/v0.38.0/toolr-0.38.0-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/s0undt3ch/ToolR/releases/assets/972684118"
 provenance = "github-attestations"
 
 [tools."aqua:s0undt3ch/ToolR"."platforms.windows-x64"]
-checksum = "sha256:29a2c67d7b9d751e2e58f496c439c1c5000576b1b77cea1c579934f293a9f9ca"
-url = "https://github.com/s0undt3ch/ToolR/releases/download/v0.37.1/toolr-0.37.1-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/s0undt3ch/ToolR/releases/assets/820908760"
+checksum = "sha256:6d9ee5574597f663f5cf47aebd9e87d90b059b33ea91a876edd7d718a61cd7d1"
+url = "https://github.com/s0undt3ch/ToolR/releases/download/v0.38.0/toolr-0.38.0-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/s0undt3ch/ToolR/releases/assets/972684217"
 provenance = "github-attestations"
 
 [[tools."aqua:taiki-e/cargo-llvm-cov"]]
